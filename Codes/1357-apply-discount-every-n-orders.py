@@ -2,7 +2,7 @@
 Author: LetMeFly
 Date: 2026-11-30 07:45:36
 LastEditors: LetMeFly.xyz
-LastEditTime: 2026-11-30 13:56:58
+LastEditTime: 2026-11-30 13:59:33
 '''
 class Cashier:
 
@@ -20,7 +20,6 @@ class Cashier:
             price += self.p2p[p] * amount[i]
         self.th += 1
         return self.percentage * price if self.th % self.n == 0 else price
-        
 
 
 # Your Cashier object will be instantiated and called as such:
