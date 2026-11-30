@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-11-30 07:45:36
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-11-30 12:45:16
+ * @LastEditTime: 2026-11-30 12:47:42
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -29,9 +29,11 @@ public:
             original += product2price[product[i]] * amount[i];
         }
 
-        if (++th % n == 0) {
+        if ((++th) % n == 0) {
+            cout << th << '/' << endl; 
             return percentage * original;
         }
+        cout << th << '\\' << endl; 
         return original;
     }
 };
