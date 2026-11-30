@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-11-30 07:45:36
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-11-30 07:53:04
+ * @LastEditTime: 2026-11-30 12:45:16
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -17,13 +17,16 @@ public:
     Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
         this->n = n + 1;
         this->percentage = 1. * (100 - discount) / 100;
+        for (size_t i = 0, n = products.size(); i < n; i++) {
+            product2price[products[i]] = prices[i];
+        }
         th = 0;
     }
     
     double getBill(vector<int> product, vector<int> amount) {
         int original = 0;
-        for (int i = 0, n = product.size(); i < n; i++) {
-            original += product[i] * amount[i];
+        for (size_t i = 0, n = product.size(); i < n; i++) {
+            original += product2price[product[i]] * amount[i];
         }
 
         if (++th % n == 0) {
