@@ -38,7 +38,7 @@ impl Cashier {
         let price = product.iter()
             .zip(amount.iter())
             .map(|(p, a)| self.p2p[p] * *a)
-            .sum() as f64;
+            .sum::<i32>() as f64;
         self.th += 1;
         if self.th % self.n == 0 {
             self.percentage * price
