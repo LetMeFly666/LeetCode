@@ -74,8 +74,8 @@ cashier.getBill([2,3,5],[5,3,2]);                    // 返回 2500.0
 
 > 当然也可以提前算出打折的话是乘以百分之多少，避免后续每次重复计算$\frac{x - (discount \times x)}{100}$。
 
-+ 时间复杂度$O(N^2)$
-+ 空间复杂度$O(N\log N)$
++ 时间复杂度：初始化期望为$O(P)$，每次调用getBill期望$O(K)$，其中$P$为商品种类数，$K$为本次账单中的商品种类数。
++ 空间复杂度：$O(P)$。
 
 ### AC代码
 
@@ -166,7 +166,7 @@ class Cashier {
     public Cashier(int n, int discount, int[] products, int[] prices) {
         this.n = n;
         percentage = 1 - (double)discount / 100;
-        p2p = new HashMap();
+        p2p = new HashMap<>();
         for (int i = 0; i < products.length; i++) {
             p2p.put(products[i], prices[i]);
         }

@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-11-30 07:45:36
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-11-30 13:09:52
+ * @LastEditTime: 2026-11-30 19:28:06
  */
 import java.util.Map;
 import java.util.HashMap;
@@ -15,7 +15,7 @@ class Cashier {
     public Cashier(int n, int discount, int[] products, int[] prices) {
         this.n = n;
         percentage = 1 - (double)discount / 100;
-        p2p = new HashMap();
+        p2p = new HashMap<>();
         for (int i = 0; i < products.length; i++) {
             p2p.put(products[i], prices[i]);
         }
