@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-11-30 07:45:36
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-11-30 16:32:08
+ * @LastEditTime: 2026-11-30 18:18:29
  */
 use std::collections::HashMap;
 
@@ -28,14 +28,23 @@ impl Cashier {
 
         Self {
             n,
-            0,
-            1.0 - discount as f64 / 100.,
+            th: 0,
+            percentage: 1.0 - discount as f64 / 100.,
             p2p
         }
     }
     
     fn get_bill(&mut self, product: Vec<i32>, amount: Vec<i32>) -> f64 {
-        
+        let price = product.iter()
+            .zip(amount.iter())
+            .map(|(p, a)| self.p2p[p] * *a)
+            .sum() as f64;
+        self.th += 1;
+        if self.th % self.n == 0 {
+            self.percentage * price
+        } else {
+            price
+        }
     }
 }
 
