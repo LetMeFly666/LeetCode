@@ -18,7 +18,7 @@ private:
         return mid / a + mid / b + mid / c - mid / lcm_ab - mid / lcm_bc - mid / lcm_ac + mid / lcm_abc >= n;
     };
 public:
-    int nthUglyNumber(int n, int a, int b, int c) {
+    int nthUglyNumber(int n, ll a, ll b, ll c) {
         this->n = n;
         this->a = a;
         this->b = b;
