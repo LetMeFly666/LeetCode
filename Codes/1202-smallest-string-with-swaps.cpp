@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-02 21:37:14
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-02 21:46:57
+ * @LastEditTime: 2026-12-02 21:48:49
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -24,7 +24,7 @@ private:
     }
 public:
     string smallestStringWithSwaps(string& s, vector<vector<int>>& pairs) {
-        int n = pairs.size();
+        int n = s.size();
         vector<int> graph[n];
         for (vector<int>& p : pairs) {
             graph[p[0]].push_back(p[1]);
