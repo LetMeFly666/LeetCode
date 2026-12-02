@@ -18,13 +18,9 @@ private:
         }
         ranges::sort(tmp);
         ranges::sort(group);
-        for (int i : group) {
-            s[i] = tmp[i];
+        for (int i = 0, n = group.size(); i < n; i++) {
+            s[group[i]] = tmp[i];
         }
-        for (int t : group) {
-            cout << t << ' ';
-        }
-        puts("");
     }
 public:
     string smallestStringWithSwaps(string& s, vector<vector<int>>& pairs) {
