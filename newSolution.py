@@ -2,7 +2,7 @@
 Author: LetMeFly
 Date: 2022-07-03 11:21:14
 LastEditors: LetMeFly.xyz
-LastEditTime: 2026-10-14 19:49:35
+LastEditTime: 2026-12-02 20:58:45
 Command: python newSolution.py 102. 二叉树的层序遍历
 What's more: 当前仅支持数字开头的题目
 What's more: 代码结构写的很混乱 - 想单文件实现所有操作
@@ -227,6 +227,14 @@ if not issueNum:
 else:
     os.popen(f'gh issue edit {issueNum} --add-label "solving"')  # 这里暂不read等待popen执行完毕，这里的小异步是被允许的
     os.popen(f'gh issue comment {issueNum} -b "hello #{issueNum} you are not alone now(/again). -- From {getPlatform()}"')
+
+def setIssueStatus(issueNum, status):
+    owner, repo = os.popen("gh repo view --json nameWithOwner --jq .nameWithOwner").read().strip().split("/")
+    data = json.loads(os.popen(f"""gh api graphql -f query='{{repository(owner:"{owner}",name:"{repo}"){{issue(number:{issueNum}){{id}} planningStatuses(first:20){{nodes{{id name}}}}}}}}'""").read())["data"]["repository"]
+    issueId = data["issue"]["id"]
+    statusId = next(s["id"] for s in data["planningStatuses"]["nodes"] if s["name"] == status)
+    return os.popen(f"""gh api graphql -f query='mutation{{setIssueStatus(input:{{issueId:"{issueId}",statusId:"{statusId}"}}){{issue{{number status{{name}}}}}}}}'""").read()
+setIssueStatus(issueNum, "In progress")
 
 # ===================== 剪贴板监听：自动合成 AC,xx.xx%,xx.xx% =====================
 def _start_clipboard_monitor():
