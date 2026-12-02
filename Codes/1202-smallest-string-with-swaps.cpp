@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-02 21:37:14
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-02 21:48:49
+ * @LastEditTime: 2026-12-02 21:55:33
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -21,6 +21,10 @@ private:
         for (int i : group) {
             s[i] = tmp[i];
         }
+        for (int t : group) {
+            cout << t << ' ';
+        }
+        puts("");
     }
 public:
     string smallestStringWithSwaps(string& s, vector<vector<int>>& pairs) {
