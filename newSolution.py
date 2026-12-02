@@ -232,8 +232,17 @@ def setIssueStatus(issueNum, status):
     owner, repo = os.popen("gh repo view --json nameWithOwner --jq .nameWithOwner").read().strip().split("/")
     data = json.loads(os.popen(f"""gh api graphql -f query='{{repository(owner:"{owner}",name:"{repo}"){{issue(number:{issueNum}){{id}} planningStatuses(first:20){{nodes{{id name}}}}}}}}'""").read())["data"]["repository"]
     issueId = data["issue"]["id"]
-    statusId = next(s["id"] for s in data["planningStatuses"]["nodes"] if s["name"] == status)
-    return os.popen(f"""gh api graphql -f query='mutation{{setIssueStatus(input:{{issueId:"{issueId}",statusId:"{statusId}"}}){{issue{{number status{{name}}}}}}}}'""").read()
+    statuses = data.get("planningStatuses")
+    matched = next((s for s in (statuses or {}).get("nodes", []) if s["name"] == status), None)
+    if matched is None:
+        raise ValueError(f"Issue status {status!r} is unavailable in {owner}/{repo}")
+    statusId = matched["id"]
+    result = json.loads(os.popen(f"""gh api graphql -f query='mutation{{setIssueStatus(input:{{issueId:"{issueId}",statusId:"{statusId}"}}){{issue{{number status{{name}}}}}}}}'""").read())
+    issue = result.get("data", {}).get("setIssueStatus", {}).get("issue")
+    actualStatus = issue.get("status", {}).get("name") if issue else None
+    if actualStatus != status:
+        raise RuntimeError(f"Failed to set issue #{issueNum} to {status}: {result}")
+    return result
 setIssueStatus(issueNum, "In progress")
 
 # ===================== 剪贴板监听：自动合成 AC,xx.xx%,xx.xx% =====================
