@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-05 07:41:51
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-05 07:47:25
+ * @LastEditTime: 2026-12-05 07:48:45
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -31,6 +31,6 @@ public:
             st.pop();
         }
         ranges::reverse(ans);
-        return ans
+        return ans;
     }
 };
