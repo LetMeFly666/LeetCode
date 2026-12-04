@@ -69,7 +69,7 @@ categories: [题解, LeetCode]
 时空复杂度：
 
 + 时间复杂度$O(len(pairs) + n\log n)$，其中$n=len(s)$
-+ 空间复杂度$O(len(pairs) + \log n)$
++ 空间复杂度$O(len(pairs) + n)$
 
 ### AC代码
 
