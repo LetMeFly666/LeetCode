@@ -1,3 +1,4 @@
+
 name: Daily / Generate LeetCode Daily Issue
 
 # 每天北京时间0点自动创建今天的每日一题issue
@@ -17,36 +18,60 @@ jobs:
       - name: Fetch LeetCode daily question
         id: fetch
         run: |
+          set -euo pipefail
+
           date=$(TZ=Asia/Shanghai date +%Y-%m-%d)
           year=${date:0:4}
           month=${date:5:2}
 
-          curl -s https://leetcode.cn/graphql/ \
+          curl -fsS https://leetcode.cn/graphql/ \
             -H 'Content-Type: application/json' \
             -d "{
               \"query\":\"query dailyQuestionRecords(\$year:Int!,\$month:Int!){dailyQuestionRecords(year:\$year,month:\$month){date question{questionFrontendId titleSlug translatedTitle}}}\",
               \"variables\":{\"year\":\"$year\",\"month\":\"$month\"}
             }" \
-          | jq -r --arg d "$date" '
+          | jq -er --arg d "$date" '
             .data.dailyQuestionRecords[]
             | select(.date==$d)
             | "\(.question.questionFrontendId)|\(.question.titleSlug)|\(.question.translatedTitle)"
           ' > daily.txt
 
+          echo "date=$date" >> "$GITHUB_OUTPUT"
+
       - name: Create issue
         env:
           GH_TOKEN: ${{ secrets.ONE_PROBLEM_ONE_DAY_PAT }}
           REPO: ${{ github.repository }}
+          DATE: ${{ steps.fetch.outputs.date }}
         run: |
+          set -euo pipefail
+
           IFS='|' read -r id slug title < daily.txt
-          date=$(TZ=Asia/Shanghai date +%Y-%m-%d)
+          date="$DATE"
+
+          issue_title="[newSolution]Who can add 1 more problem of LeetCode $id"
+
+          echo "Check whether issue already exists"
+          since=$(date -u -d '7 days ago' +%Y-%m-%d)
+          existing_titles=$(gh issue list \
+            --repo "$REPO" \
+            --state all \
+            --limit 100 \
+            --search "in:title \"$issue_title\" created:>=$since" \
+            --json title \
+            --jq '.[].title')
+
+          if printf '%s\n' "$existing_titles" | grep -Fqx -- "$issue_title"; then
+            echo "Issue already exists in the last 7 days, skip: $issue_title"
+            exit 0
+          fi
 
           workflow_path=${GITHUB_WORKFLOW_REF#*/}  # 去掉owner
           workflow_path=${workflow_path#*/}        # 去掉repo名
           workflow_path=${workflow_path%@*}        # 去掉@ref
 
           gh issue create \
-            --title "[newSolution]Who can add 1 more problem of LeetCode $id" \
+            --title "$issue_title" \
             --body "By Github [Actions](https://github.com/$REPO/blob/$GITHUB_SHA/$workflow_path) | [$id.$title](https://leetcode.cn/problems/$slug/) | $date" \
             --label 题解 \
             --assignee LetMeFly666 \
