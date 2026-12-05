@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-05 07:41:51
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-05 12:22:27
+ * @LastEditTime: 2026-12-05 12:24:56
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -18,7 +18,7 @@ public:
     string resultingString(string& s) {
         int top = 0;
         for (char c : s) {
-            if (top && ok(s[top], c)) {
+            if (top && ok(s[top - 1], c)) {
                 top--;
             } else {
                 s[top++] = c;
