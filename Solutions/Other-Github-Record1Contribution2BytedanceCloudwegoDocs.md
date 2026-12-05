@@ -89,6 +89,12 @@ categories: [技术思考]
 
 Github贡献👆
 
+准备贡献发现已经有人done了：
+
+|类型|时间|备注|结果|
+|:--:|:--:|:--:|:--:|
+|[k06a/macpow#27(pr)](https://github.com/k06a/macpow/pull/27)|2026.12.4|macpow进入了brew的官方列表|暂时opening|
+
 > 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/145639175)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2025/02/14/Other-Github-Record1Contribution2BytedanceCloudwegoDocs/)哦~
 >
 > Tisfy：[https://blog.letmefly.xyz/2025/02/14/Other-Github-Record1Contribution2BytedanceCloudwegoDocs/](https://blog.letmefly.xyz/2025/02/14/Other-Github-Record1Contribution2BytedanceCloudwegoDocs/)
