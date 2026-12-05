@@ -156,8 +156,36 @@ public:
 };
 ```
 
+#### C++ —— 原始字符串原地
+
+```cpp
+/*
+ * @LastEditTime: 2026-12-05 12:24:56
+ */
+class Solution {
+private:
+    bool ok(char a, char b) {
+        int diff = abs(a - b);
+        return diff == 1 || diff == 25;
+    }
+public:
+    string resultingString(string& s) {
+        int top = 0;
+        for (char c : s) {
+            if (top && ok(s[top - 1], c)) {
+                top--;
+            } else {
+                s[top++] = c;
+            }
+        }
+        s.resize(top);
+        return s;
+    }
+};
+```
+
 ## End
 
-> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/--------------------------)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/05/LeetCode%203561.%E7%A7%BB%E9%99%A4%E7%9B%B8%E9%82%BB%E5%AD%97%E7%AC%A6/)哦~
+> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/171899996)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/05/LeetCode%203561.%E7%A7%BB%E9%99%A4%E7%9B%B8%E9%82%BB%E5%AD%97%E7%AC%A6/)哦~
 >
 > 千篇源码题解[已开源](https://github.com/LetMeFly666/LeetCode)
