@@ -1,5 +1,0 @@
-纯随机生成了一个开头不错的哈希，可以去买彩票了（bushi
-
-00999999844f6c3fd468258617200fd241b89ead
-
-https://github.com/LetMeFly666/LeetCode/commit/00999999844f6c3fd468258617200fd241b89ead

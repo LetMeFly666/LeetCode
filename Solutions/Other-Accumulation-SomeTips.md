@@ -2284,6 +2284,23 @@ Why？最早是Intel 8位CPU，假设要做16位加法：
 
 用最少的成本做出一个真正能被使用、能验证想法的版本。
 
+### Oracle - 测试预言机/测试判定基准
+
+能够告诉我们某个测试输入的正确预期结果的机制。
+
+例如编程结果对拍，看下自己写的sort函数是否正确：
+
+```python
+nums = [3, 1, 5, 2]
+
+got = my_sort(nums)
+want = sorted(nums)
+
+assert got == want
+```
+
+这里的 sorted() 就扮演了 Oracle 的角色。
+
 # End
 
 > 同步发文于CSDN，原创不易，转载请附上[原文链接](https://blog.letmefly.xyz/2023/02/21/Other-Accumulation-SomeTips)哦~
