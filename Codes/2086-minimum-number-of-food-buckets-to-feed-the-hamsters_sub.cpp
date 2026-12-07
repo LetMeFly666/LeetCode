@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-07 09:43:32
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-07 19:02:40
+ * @LastEditTime: 2026-12-07 19:04:26
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -11,6 +11,9 @@
 class Solution {
 private:
     bool ok(const string& s) {
+        if (s.size() == 1 && s[0] == 'H') {
+            return false;
+        }
         if (s.size() == 2 && s[0] == 'H' && s[1] == 'H') {
             return false;
         }
@@ -38,3 +41,15 @@ public:
         return ans;
     }
 };
+
+#ifdef _DEBUG
+/*
+H
+
+1
+*/
+int main() {
+    
+    return 0;
+}
+#endif
