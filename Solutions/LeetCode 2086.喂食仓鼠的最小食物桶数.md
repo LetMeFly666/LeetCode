@@ -40,7 +40,7 @@ index_img: https://files.letmefly.xyz/d/n/leetcode/2086-1710141384-oLAScv-image.
 <p><strong><img alt="" src="https://files.letmefly.xyz/d/n/leetcode/2086-1710141384-oLAScv-image.png" style="width: 602px; height: 162px;" /></strong></p>
 
 <pre>
-<b>输入：</b>street = ".H.H."
+<b>输入：</b>hamsters = ".H.H."
 <b>输出：</b>1
 <strong>解释：</strong>
 我们可以在下标为 2 处放置一个食物桶。
@@ -49,7 +49,7 @@ index_img: https://files.letmefly.xyz/d/n/leetcode/2086-1710141384-oLAScv-image.
 <p><strong>示例 3：</strong></p>
 
 <pre>
-<b>输入：</b>street = ".HHH."
+<b>输入：</b>hamsters = ".HHH."
 <b>输出：</b>-1
 <strong>解释：</strong>
 如果我们如图那样在每个空位放置食物桶，下标 2 处的仓鼠将吃不到食物。
