@@ -10,7 +10,7 @@
 
 class Solution {
 private:
-    bool feed(string& s, int loc, int& ans) {
+    bool feed(string& s, size_t loc, int& ans) {
         // 左边已有
         if (loc && s[loc - 1] == 'F') {
             return true;
@@ -33,7 +33,7 @@ private:
 public:
     int minimumBuckets(string& hamsters) {
         int ans = 0;
-        for (int i = 0, n = hamsters.size(); i < n; i++) {
+        for (size_t i = 0, n = hamsters.size(); i < n; i++) {
             if (hamsters[i] == 'H' && !feed(hamsters, i, ans)) {
                 return -1;
             }
