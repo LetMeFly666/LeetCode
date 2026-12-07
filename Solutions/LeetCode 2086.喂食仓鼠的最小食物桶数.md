@@ -3,6 +3,7 @@ title: 2086.喂食仓鼠的最小食物桶数：贪心（三种小方法）
 date: 2026-12-07 19:06:17
 tags: [题解, LeetCode, 中等, 贪心, 字符串]
 categories: [题解, LeetCode]
+index_img: https://files.letmefly.xyz/d/n/leetcode/2086-1710141384-oLAScv-image.png
 ---
 
 # 【LetMeFly】2086.喂食仓鼠的最小食物桶数：贪心（三种小方法）
@@ -24,7 +25,7 @@ categories: [题解, LeetCode]
 
 <p><strong>示例 1：</strong></p>
 
-<p><strong><img alt="" src="https://pic.leetcode.cn/1710141378-bfEGUX-image.png" style="width: 482px; height: 162px;" /></strong></p>
+<p><strong><img alt="" src="https://files.letmefly.xyz/d/n/leetcode/2086-1710141378-bfEGUX-image.png" style="width: 482px; height: 162px;" /></strong></p>
 
 <pre>
 <b>输入：</b>hamsters = "H..H"
@@ -36,7 +37,7 @@ categories: [题解, LeetCode]
 
 <p><strong>示例 2：</strong></p>
 
-<p><strong><img alt="" src="https://pic.leetcode.cn/1710141384-oLAScv-image.png" style="width: 602px; height: 162px;" /></strong></p>
+<p><strong><img alt="" src="https://files.letmefly.xyz/d/n/leetcode/2086-1710141384-oLAScv-image.png" style="width: 602px; height: 162px;" /></strong></p>
 
 <pre>
 <b>输入：</b>street = ".H.H."
