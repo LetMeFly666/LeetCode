@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-07 09:43:32
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-07 19:04:26
+ * @LastEditTime: 2026-12-07 19:05:55
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -11,13 +11,17 @@
 class Solution {
 private:
     bool ok(const string& s) {
-        if (s.size() == 1 && s[0] == 'H') {
+        size_t n = s.size();
+        if (n == 1 && s[0] == 'H') {
             return false;
         }
-        if (s.size() == 2 && s[0] == 'H' && s[1] == 'H') {
+        if (n >= 2 && s[0] == 'H' && s[1] == 'H') {
             return false;
         }
-        for (size_t i = 2, n = s.size(); i < n; i++) {
+        if (n >= 2 && s[n - 1] == 'H' && s[n - 2] == 'H') {
+            return false;
+        }
+        for (size_t i = 2; i < n; i++) {
             if (s[i] == 'H' && s[i - 1] == 'H' && s[i - 2] == 'H') {
                 return false;
             }
