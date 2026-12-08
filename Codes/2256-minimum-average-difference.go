@@ -2,9 +2,16 @@
  * @Author: LetMeFly
  * @Date: 2026-12-08 09:19:44
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-08 14:22:56
+ * @LastEditTime: 2026-12-08 14:24:05
  */
 package main
+
+func abs2256(a int64) int64 {
+	if a < 0 {
+		return -a
+	}
+	return a
+}
 
 func minimumAverageDifference(nums []int) (ans int) {
 	var s int64
@@ -19,10 +26,11 @@ func minimumAverageDifference(nums []int) (ans int) {
 		if i < len(nums) - 1 {
 			val2 = (s - now) / int64(len(nums) - i - 1)
 		}
-		val := abs(s / int64(i) - val2)
+		val := abs2256(s / int64(i) - val2)
 		if val < mini {
 			mini = val
 			ans = i
 		}
 	}
+	return
 }
