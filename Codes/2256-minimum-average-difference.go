@@ -24,10 +24,10 @@ func minimumAverageDifference(nums []int) (ans int) {
 	for i, t := range nums {
 		now += int64(t)
 		val2 := int64(0)
-		if i < len(nums) - 1 {
-			val2 = (s - now) / int64(len(nums) - i - 1)
+		if i < len(nums)-1 {
+			val2 = (s - now) / int64(len(nums)-i-1)
 		}
-		val := abs2256(now / int64(i + 1) - val2)
+		val := abs2256(now/int64(i+1) - val2)
 		if val < mini {
 			mini = val
 			ans = i

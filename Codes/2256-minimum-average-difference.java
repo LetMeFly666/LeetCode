@@ -11,7 +11,7 @@ class Solution {
             s += t;
         }
 
-        long mini = 1000000000000l;
+        long mini = 1000000000000L;
         long now_s = 0;
         int ans = 0;
         for (int i = 0, n = nums.length; i < n; i++) {

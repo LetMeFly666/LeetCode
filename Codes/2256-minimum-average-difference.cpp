@@ -15,7 +15,7 @@ public:
         ll s = accumulate(nums.begin(), nums.end(), 0LL);
         int ans = 0;
         ll now = 0;
-        ll mini = 1e12;
+        ll mini = 1000000000000LL;
         for (int i = 0, n = nums.size(); i < n; i++) {
             now += nums[i];
             ll this_diff = abs(now / (i + 1) - (i == n - 1 ? 0 : (s - now) / (n - i - 1)));
