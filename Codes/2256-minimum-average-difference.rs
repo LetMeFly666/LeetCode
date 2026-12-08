@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-08 09:19:44
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-08 14:44:43
+ * @LastEditTime: 2026-12-08 14:50:33
  */
 impl Solution {
     pub fn minimum_average_difference(nums: Vec<i32>) -> i32 {
@@ -10,9 +10,16 @@ impl Solution {
         let mut s_now: i64 = 0;
         let mut mini_val: i64 = 1000000000000;
         let mut ans = 0;
-        nums.into_iter().map(|x| {
-            let val2 = if 
-        });
+        for (i, t) in nums.into_iter().enumerate() {
+            s_now += t as i64;
+            let this_val = (s_now / (i as i64 + 1)).abs(
+                if i < nums.len() - 1 {
+                    (s - s_now) / (nums.len() - i - 1) as i64
+                } else {
+                    0
+                }
+            );
+        }
         ans
     }
 }
