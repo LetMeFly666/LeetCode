@@ -1,0 +1,29 @@
+/*
+ * @Author: LetMeFly
+ * @Date: 2026-12-08 09:19:44
+ * @LastEditors: LetMeFly.xyz
+ * @LastEditTime: 2026-12-08 09:23:52
+ */
+#ifdef _DEBUG
+#include "_[1,2]toVector.h"
+#endif
+
+typedef long long ll;
+class Solution {
+public:
+    int minimumAverageDifference(vector<int>& nums) {
+        ll s = accumulate(nums.begin(), nums.end(), 0LL);
+        int ans = 0;
+        ll now = 0;
+        ll mini = 1e12;
+        for (size_t i = 0, n = nums.size(); i < n; i++) {
+            now += nums[i];
+            ll this_diff = abs(now / (i + 1) - (s - now) / (n - i - 1));
+            if (this_diff < mini) {
+                mini = this_diff;
+                ans = i;
+            }
+        }
+        return ans;
+    }
+};
