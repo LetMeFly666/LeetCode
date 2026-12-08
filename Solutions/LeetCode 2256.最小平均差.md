@@ -69,7 +69,7 @@ categories: [题解, LeetCode]
 
 1. 题目说“0 个元素的平均值视为 0”，所以当$i=n-1$时，未遍历过元素的平均值为$0$。小心忘记特判会导致除以零的错误。
 2. C++和Java若使用三目运算符，注意优先级问题，减号优先级大于三目运算符。
-3. rust最后一次遍历数组若使用into_iter()则需提前获取数组长度，否则会由于$nums$已被借用而编译失败。
+3. Rust 若使用 `into_iter()` 遍历 `Vec`，需在遍历前保存长度；因为 `into_iter()` 会移动 `nums` 的所有权，循环内再访问 `nums` 会因其已被移动而编译失败。
 
 **时空复杂度**
 
@@ -91,7 +91,7 @@ public:
         ll s = accumulate(nums.begin(), nums.end(), 0LL);
         int ans = 0;
         ll now = 0;
-        ll mini = 1e12;
+        ll mini = 1000000000000LL;
         for (int i = 0, n = nums.size(); i < n; i++) {
             now += nums[i];
             ll this_diff = abs(now / (i + 1) - (i == n - 1 ? 0 : (s - now) / (n - i - 1)));
@@ -139,7 +139,7 @@ class Solution {
             s += t;
         }
 
-        long mini = 1000000000000l;
+        long mini = 1000000000000L;
         long now_s = 0;
         int ans = 0;
         for (int i = 0, n = nums.length; i < n; i++) {
@@ -181,10 +181,10 @@ func minimumAverageDifference(nums []int) (ans int) {
     for i, t := range nums {
         now += int64(t)
         val2 := int64(0)
-        if i < len(nums) - 1 {
-            val2 = (s - now) / int64(len(nums) - i - 1)
+        if i < len(nums)-1 {
+            val2 = (s - now) / int64(len(nums)-i-1)
         }
-        val := abs2256(now / int64(i + 1) - val2)
+        val := abs2256(now/int64(i+1) - val2)
         if val < mini {
             mini = val
             ans = i
