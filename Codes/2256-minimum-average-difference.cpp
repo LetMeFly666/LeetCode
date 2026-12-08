@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-08 09:19:44
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-08 09:23:52
+ * @LastEditTime: 2026-12-08 09:25:35
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -16,7 +16,7 @@ public:
         int ans = 0;
         ll now = 0;
         ll mini = 1e12;
-        for (int i = 0, n = nums.size(); i < n; i++) {
+        for (int i = 0, n = nums.size(); i + 1 < n; i++) {
             now += nums[i];
             ll this_diff = abs(now / (i + 1) - (s - now) / (n - i - 1));
             if (this_diff < mini) {
