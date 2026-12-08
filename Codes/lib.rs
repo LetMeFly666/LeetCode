@@ -6,7 +6,7 @@
  */
 pub struct Solution;
 
-include!("3884-first-matching-character-from-both-ends.rs");  // 这个fileName是会被脚本替换掉的
+include!("2256-minimum-average-difference.rs");  // 这个fileName是会被脚本替换掉的
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct TreeNode {
