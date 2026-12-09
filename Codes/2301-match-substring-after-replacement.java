@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-09 09:59:13
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-09 12:47:56
+ * @LastEditTime: 2026-12-09 12:49:51
  */
 import java.util.Set;
 import java.util.HashSet;;
@@ -13,10 +13,10 @@ class Solution {
             char c = a.charAt(i + start);
             char d = b.charAt(i);
             if (c != d && !se.contains(d * 1000 + c)) {
-                return true;
+                return false;
             }
         }
-        return false;
+        return true;
     }
 
     public boolean matchReplacement(String s, String sub, char[][] mappings) {
