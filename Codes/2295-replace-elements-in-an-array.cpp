@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-10 07:42:12
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-10 07:43:43
+ * @LastEditTime: 2026-12-10 07:51:23
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -16,7 +16,7 @@ public:
             ma[nums[i]] = i;
         }
         for (vector<int>& op : operations) {
-            ma[op[1]] = ma[ma.extract(op[0]).mapped()];
+            ma[op[1]] = ma.extract(op[0]).mapped();
         }
         for (auto[val, idx] : ma) {
             nums[idx] = val;
