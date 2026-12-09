@@ -83,7 +83,7 @@ categories: [题解, LeetCode]
  */
 class Solution {
 private:
-    bool ok(const string_view& a, const string& b, unordered_set<int>& changes) {
+    bool ok(const string_view& a, const string& b, const unordered_set<int>& changes) {
         int n = a.size();
         for (int i = 0; i < n; i++) {
             if (a[i] == b[i] || changes.count(b[i] * 1000 + a[i])) {
@@ -137,7 +137,7 @@ class Solution:
  * @LastEditTime: 2026-12-09 12:49:51
  */
 import java.util.Set;
-import java.util.HashSet;;
+import java.util.HashSet;
 
 class Solution {
     private boolean ok(String a, String b, Set<Integer> se, int start) {
@@ -177,7 +177,7 @@ package main
 
 type pair2301 = [2]byte
 
-func match2301(a, b string, changes map[pair2301]bool) bool {
+func match2301(a, b string, changes map[pair2301]struct{}) bool {
     for i := range a {
         if a[i] == b[i] {
             continue
@@ -191,9 +191,9 @@ func match2301(a, b string, changes map[pair2301]bool) bool {
 }
 
 func matchReplacement(s string, sub string, mappings [][]byte) bool {
-    changes := make(map[pair2301]bool)
+    changes := make(map[pair2301]struct{})
     for _, mapping := range mappings {
-        changes[pair2301{mapping[0], mapping[1]}] = true
+        changes[pair2301{mapping[0], mapping[1]}] = struct{}{}
     }
     n, m := len(s), len(sub)
     for i := 0; i + m <= n; i++ {

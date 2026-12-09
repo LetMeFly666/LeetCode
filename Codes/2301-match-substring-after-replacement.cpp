@@ -10,7 +10,7 @@
 
 class Solution {
 private:
-    bool ok(const string_view& a, const string& b, unordered_set<int>& changes) {
+    bool ok(const string_view& a, const string& b, const unordered_set<int>& changes) {
         int n = a.size();
         for (int i = 0; i < n; i++) {
             if (a[i] == b[i] || changes.count(b[i] * 1000 + a[i])) {

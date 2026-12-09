@@ -8,7 +8,7 @@ package main
 
 type pair2301 = [2]byte
 
-func match2301(a, b string, changes map[pair2301]bool) bool {
+func match2301(a, b string, changes map[pair2301]struct{}) bool {
 	for i := range a {
 		if a[i] == b[i] {
 			continue
@@ -22,9 +22,9 @@ func match2301(a, b string, changes map[pair2301]bool) bool {
 }
 
 func matchReplacement(s string, sub string, mappings [][]byte) bool {
-	changes := make(map[pair2301]bool)
+	changes := make(map[pair2301]struct{})
 	for _, mapping := range mappings {
-		changes[pair2301{mapping[0], mapping[1]}] = true
+		changes[pair2301{mapping[0], mapping[1]}] = struct{}{}
 	}
 	n, m := len(s), len(sub)
 	for i := 0; i + m <= n; i++ {
