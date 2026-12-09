@@ -16,8 +16,7 @@ public:
             ma[nums[i]] = i;
         }
         for (vector<int>& op : operations) {
-            ma[op[1]] = ma[op[0]];
-            ma.erase(op[0]);
+            ma[op[1]] = ma[ma.extract(op[0]).mapped()];
         }
         for (auto[val, idx] : ma) {
             nums[idx] = val;
