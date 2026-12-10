@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-10 07:42:12
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-10 13:00:44
+ * @LastEditTime: 2026-12-10 13:05:02
  */
 use std::collections::HashMap;
 
@@ -13,9 +13,12 @@ impl Solution {
             ma.insert(v, i);
         }
         for op in operations.into_iter() {
-            ma.insert(op[1], ma.remove(&op[0]).unwrap());
+            let idx = ma.remove(&op[0]).unwrap();
+            ma.insert(op[1], idx);
         }
-
+        for (v, i) in ma.into_iter() {
+            nums[i] = v;
+        }
         nums
     }
 }
