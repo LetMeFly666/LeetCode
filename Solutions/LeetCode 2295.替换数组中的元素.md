@@ -1,11 +1,11 @@
 ---
-title: 2295.替换数组中的元素
+title: 2295.替换数组中的元素：哈希表模拟
 date: 2026-12-10 13:06:36
-tags: [题解, LeetCode, 中等, 数组, 哈希表, 模拟]
+tags: [题解, LeetCode, 中等, 数组, 哈希表, map, 模拟]
 categories: [题解, LeetCode]
 ---
 
-# 【LetMeFly】2295.替换数组中的元素
+# 【LetMeFly】2295.替换数组中的元素：哈希表模拟
 
 力扣题目链接：[https://leetcode.cn/problems/replace-elements-in-an-array/](https://leetcode.cn/problems/replace-elements-in-an-array/)
 
@@ -61,12 +61,14 @@ categories: [题解, LeetCode]
 
 
     
-## 解题方法：xx
+## 解题方法：哈希表模拟
 
-11111
+这道题保证每次替换时被替换和替换成的值存在且唯一。由于替换是针对值的，对于一个替换我们需要快速找到这个值对应的元素在哪里，所以我们可以使用一个哈希表将`(值, 下标)`的关系映射起来。
 
-+ 时间复杂度$O(N^2)$
-+ 空间复杂度$O(N\log N)$
+之后每次修改一个值，就直接将新值映射成对应的下标就好了。
+
++ 时间复杂度$O(len(nums) + len(operations))$
++ 空间复杂度$O(len(nums))$
 
 ### AC代码
 
@@ -184,8 +186,16 @@ impl Solution {
 }
 ```
 
+## Tips
+
+C++: map.extract(key).mapped()
+
+C++ map有extract方法，可以将指定的key从map中移除，并返回一个节点句柄（享有对应键值对的所有权）。
+
+句柄.key()是键，句柄.mapped()是值。
+
 ## End
 
-> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/--------------------------)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/10/LeetCode%202295.%E6%9B%BF%E6%8D%A2%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0/)哦~
+> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/172178009)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/10/LeetCode%202295.%E6%9B%BF%E6%8D%A2%E6%95%B0%E7%BB%84%E4%B8%AD%E7%9A%84%E5%85%83%E7%B4%A0/)哦~
 >
 > 千篇源码题解[已开源](https://github.com/LetMeFly666/LeetCode)
