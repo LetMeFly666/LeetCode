@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-11 12:32:41
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-11 12:48:35
+ * @LastEditTime: 2026-12-11 12:50:43
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -30,7 +30,7 @@ public:
             }
         }
         
-        if (pre.back() != m || suf[0] != -1) {
+        if (n >= 2 && (pre[n - 2] != m || suf[1] != -1)) {
             return true;
         }
         for (size_t i = 1; i + 1 < n; i++) {
@@ -54,6 +54,12 @@ plane
 apple
 
 false
+*/
+/*
+az
+bzy
+
+true
 */
 int main() {
     string a, b;
