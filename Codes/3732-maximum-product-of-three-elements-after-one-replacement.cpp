@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-12 07:41:09
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-12 07:42:28
+ * @LastEditTime: 2026-12-12 07:43:42
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -12,7 +12,7 @@ typedef long long ll;
 class Solution {
 public:
     long long maxProduct(vector<int>& nums) {
-        int top1 = nums[0], top2 = top1;
+        int top1 = -100000, top2 = top1;
         for (int t : nums) {
             t = abs(t);
             if (t > top1) {
