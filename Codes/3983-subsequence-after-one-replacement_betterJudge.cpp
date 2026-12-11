@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-11 12:32:41
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-11 17:52:37
+ * @LastEditTime: 2026-12-11 22:01:39
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -31,8 +31,8 @@ public:
         }
         
         for (size_t i = 0; i < n; i++) {
-            int p = i ? pre[i - 1] : m;
-            int s = i == n - 1 ? -1 : suf[i + 1];
+            int p = i ? pre[i - 1] : -1;
+            int s = i != n - 1 ? suf[i + 1] : m;
             if (p + 1 < s) {
                 return true;
             }
