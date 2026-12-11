@@ -130,56 +130,9 @@ public:
         return false;
     }
 };
-
-#ifdef _DEBUG
-/*
-cat
-chat
-
-true
-*/
-/*
-plane
-apple
-
-false
-*/
-/*
-az
-bzy
-
-true
-*/
-/*
-qo
-npnmq
-
-false
-*/
-/*
-bbb
-yab
-
-false
-*/
-/*
-aab
-aba
-
-false
-*/
-int main() {
-    string a, b;
-    while (cin >> a >> b) {
-        Solution sol;
-        cout << sol.canMakeSubsequence(a, b) << endl;
-    }
-    return 0;
-}
-#endif
 ```
 
-#### C++
+#### C++ —— 特判
 
 ```cpp
 /*
