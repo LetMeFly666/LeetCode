@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-11 12:32:41
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-11 12:39:39
+ * @LastEditTime: 2026-12-11 12:46:44
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -21,7 +21,7 @@ public:
                 pre[is] = it;
             }
         }
-        for (size_t is = n - 1, it = m - 1; is >= 0 && it >= 0; is--) {
+        for (int is = n - 1, it = m - 1; is >= 0 && it >= 0; is--) {  // 注意size_t是unsigned long类型！不可能小于0
             while (it >= 0 && s[is] != t[it]) {
                 it--;
             }
@@ -34,10 +34,27 @@ public:
             return true;
         }
         for (size_t i = 1; i + 1 < n; i++) {
-            if (pre[i] < suf[i]) {
+            if (pre[i - 1] < suf[i + 1]) {
                 return true;
             }
         }
         return false;
     }
 };
+
+#ifdef _DEBUG
+/*
+cat
+chat
+
+true
+*/
+int main() {
+    string a, b;
+    while (cin >> a >> b) {
+        Solution sol;
+        cout << sol.canMakeSubsequence(a, b) << endl;
+    }
+    return 0;
+}
+#endif
