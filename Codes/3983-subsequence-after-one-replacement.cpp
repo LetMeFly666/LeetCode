@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-11 12:32:41
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-11 12:56:28
+ * @LastEditTime: 2026-12-11 12:58:43
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -34,7 +34,7 @@ public:
             return true;
         }
         for (size_t i = 1; i + 1 < n; i++) {
-            if (pre[i - 1] < suf[i + 1]) {
+            if (pre[i - 1] + 1 < suf[i + 1]) {
                 return true;
             }
         }
@@ -70,6 +70,12 @@ false
 /*
 bbb
 yab
+
+false
+*/
+/*
+aab
+aba
 
 false
 */
