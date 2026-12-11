@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-11 12:32:41
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-11 12:50:43
+ * @LastEditTime: 2026-12-11 12:52:52
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -30,7 +30,7 @@ public:
             }
         }
         
-        if (n >= 2 && (pre[n - 2] != m || suf[1] != -1)) {
+        if (n >= 2 && (pre[n - 2] < m - 1 || suf[1] > 0)) {
             return true;
         }
         for (size_t i = 1; i + 1 < n; i++) {
@@ -60,6 +60,12 @@ az
 bzy
 
 true
+*/
+/*
+qo
+npnmq
+
+false
 */
 int main() {
     string a, b;
