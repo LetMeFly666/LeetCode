@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-11 12:32:41
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-11 12:46:44
+ * @LastEditTime: 2026-12-11 12:48:35
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -12,7 +12,7 @@ class Solution {
 public:
     bool canMakeSubsequence(const string& s, const string& t) {
         size_t n = s.size(), m = t.size();
-        vector<int> pre(n, -1), suf(n, -1);
+        vector<int> pre(n, m), suf(n, -1);
         for (size_t is = 0, it = 0; is < n && it < m; is++) {
             while (it < m && s[is] != t[it]) {
                 it++;
@@ -30,7 +30,7 @@ public:
             }
         }
         
-        if (pre.back() != -1 || suf[0] != -1) {
+        if (pre.back() != m || suf[0] != -1) {
             return true;
         }
         for (size_t i = 1; i + 1 < n; i++) {
@@ -48,6 +48,12 @@ cat
 chat
 
 true
+*/
+/*
+plane
+apple
+
+false
 */
 int main() {
     string a, b;
