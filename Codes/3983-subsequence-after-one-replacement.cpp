@@ -1,0 +1,43 @@
+/*
+ * @Author: LetMeFly
+ * @Date: 2026-12-11 12:32:41
+ * @LastEditors: LetMeFly.xyz
+ * @LastEditTime: 2026-12-11 12:39:39
+ */
+#ifdef _DEBUG
+#include "_[1,2]toVector.h"
+#endif
+
+class Solution {
+public:
+    bool canMakeSubsequence(const string& s, const string& t) {
+        size_t n = s.size(), m = t.size();
+        vector<int> pre(n, -1), suf(n, -1);
+        for (size_t is = 0, it = 0; is < n && it < m; is++) {
+            while (it < m && s[is] != t[it]) {
+                it++;
+            }
+            if (it < m) {
+                pre[is] = it;
+            }
+        }
+        for (size_t is = n - 1, it = m - 1; is >= 0 && it >= 0; is--) {
+            while (it >= 0 && s[is] != t[it]) {
+                it--;
+            }
+            if (it >= 0) {
+                suf[is] = it;
+            }
+        }
+        
+        if (pre.back() != -1 || suf[0] != -1) {
+            return true;
+        }
+        for (size_t i = 1; i + 1 < n; i++) {
+            if (pre[i] < suf[i]) {
+                return true;
+            }
+        }
+        return false;
+    }
+};
