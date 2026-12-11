@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-11 12:32:41
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-11 12:52:52
+ * @LastEditTime: 2026-12-11 12:55:28
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -13,7 +13,7 @@ public:
     bool canMakeSubsequence(const string& s, const string& t) {
         size_t n = s.size(), m = t.size();
         vector<int> pre(n, m), suf(n, -1);
-        for (size_t is = 0, it = 0; is < n && it < m; is++) {
+        for (size_t is = 0, it = 0; is < n && it < m; is++, it++) {
             while (it < m && s[is] != t[it]) {
                 it++;
             }
@@ -21,7 +21,7 @@ public:
                 pre[is] = it;
             }
         }
-        for (int is = n - 1, it = m - 1; is >= 0 && it >= 0; is--) {  // 注意size_t是unsigned long类型！不可能小于0
+        for (int is = n - 1, it = m - 1; is >= 0 && it >= 0; is--, it--) {  // 注意size_t是unsigned long类型！不可能小于0
             while (it >= 0 && s[is] != t[it]) {
                 it--;
             }
@@ -64,6 +64,12 @@ true
 /*
 qo
 npnmq
+
+false
+*/
+/*
+bbb
+yab
 
 false
 */
