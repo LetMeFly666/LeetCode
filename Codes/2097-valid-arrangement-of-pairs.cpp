@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-07 20:03:41
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-12 12:44:45
+ * @LastEditTime: 2026-12-12 13:55:53
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -45,6 +45,7 @@ public:
             }
         }
 
+        ans.reserve(pairs.size());
         dfs(start);
         ranges::reverse(ans);
         return ans;
