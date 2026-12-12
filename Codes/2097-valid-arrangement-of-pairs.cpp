@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-07 20:03:41
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-12 13:55:53
+ * @LastEditTime: 2026-12-12 17:52:53
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -16,6 +16,7 @@
 */
 class Solution {
 private:
+    int idx;  // ans_idx
     vector<vector<int>> ans;
     unordered_map<int, vector<int>> graph;
 
@@ -25,7 +26,9 @@ private:
             int next = v.back();
             v.pop_back();
             dfs(next);
-            ans.push_back({x, next});
+            // ans.push_back({x, next});
+            ans[idx][0] = x;
+            ans[idx++][1] = next;
         }
     }
 public:
@@ -45,7 +48,8 @@ public:
             }
         }
 
-        ans.reserve(pairs.size());
+        ans = vector<vector<int>>(pairs.size(), vector<int>(2));
+        idx = 0;
         dfs(start);
         ranges::reverse(ans);
         return ans;
