@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-07 20:03:41
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-12 13:06:58
+ * @LastEditTime: 2026-12-12 12:44:45
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -15,9 +15,21 @@
 1-3
 */
 class Solution {
+private:
+    vector<vector<int>> ans;
+    unordered_map<int, vector<int>> graph;
+
+    void dfs(int x) {
+        vector<int>& v = graph[x];
+        while (!v.empty()) {
+            int next = v.back();
+            v.pop_back();
+            dfs(next);
+            ans.push_back({x, next});
+        }
+    }
 public:
     vector<vector<int>> validArrangement(vector<vector<int>>& pairs) {
-        unordered_map<int, vector<int>> graph;
         unordered_map<int, int> degree_diff;  // indegree - outdegree
         for (vector<int>& pair : pairs) {
             graph[pair[0]].push_back(pair[1]);
@@ -32,17 +44,6 @@ public:
                 break;
             }
         }
-
-        vector<vector<int>> ans;
-        auto dfs = [&](this auto&& dfs, int x) -> void {
-            vector<int>& v = graph[x];
-            while (!v.empty()) {
-                int next = v.back();
-                v.pop_back();
-                dfs(next);
-                ans.push_back({x, next});
-            }
-        };
 
         dfs(start);
         ranges::reverse(ans);
