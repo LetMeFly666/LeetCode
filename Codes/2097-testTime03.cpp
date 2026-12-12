@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-07 20:03:41
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-12 18:27:59
+ * @LastEditTime: 2026-12-12 22:21:33
  */
 #include "_[1,2]toVector.h"
 
@@ -110,3 +110,47 @@ int main() {
     cerr << "reversed: " << cost2.count() << " us" << endl;
     return 0;
 }
+
+/*
+result:
+
+➜  LeetCode git:(2097) ✗ g++ Codes/2097-testTime03.cpp "-std=c++26"
+➜  LeetCode git:(2097) ✗ ./Codes/2097-testTime03
+[1]    20558 segmentation fault  ./Codes/2097-testTime03
+➜  LeetCode git:(2097) ✗ ./a.out                
+[1]    20635 segmentation fault  ./a.out
+➜  LeetCode git:(2097) ✗ ulimit -s
+ulimit -Hs
+8176
+65520
+➜  LeetCode git:(2097) ✗ ulimit -s 65520
+➜  LeetCode git:(2097) ✗ ulimit -s      
+ulimit -Hs
+65520
+65520
+➜  LeetCode git:(2097) ✗ g++ Codes/2097-testTime03.cpp "-std=c++26" -Wl,-stack_size,0x3ffc000 
+➜  LeetCode git:(2097) ✗ ./a.out
+original: 51974 us
+reversed: 51850 us
+➜  LeetCode git:(2097) ✗ ./a.out
+original: 54544 us
+reversed: 51346 us
+➜  LeetCode git:(2097) ✗ ./a.out
+original: 51797 us
+reversed: 51243 us
+➜  LeetCode git:(2097) ✗ ./a.out
+original: 51531 us
+reversed: 51081 us
+➜  LeetCode git:(2097) ✗ ./a.out
+original: 51834 us
+reversed: 51027 us
+➜  LeetCode git:(2097) ✗ ./a.out
+original: 52142 us
+reversed: 52030 us
+➜  LeetCode git:(2097) ✗ ./a.out
+original: 52117 us
+reversed: 51411 us
+➜  LeetCode git:(2097) ✗ ./a.out
+original: 52023 us
+reversed: 51257 us
+*/
