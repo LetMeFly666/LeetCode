@@ -10,7 +10,7 @@ class Solution:
         ans = []
         for i in range(n):
             for j in range(m):
-                if i and land[i - 1][j] or j and land[i][j - 1]:
+                if not land[i][j] or i and land[i - 1][j] or j and land[i][j - 1]:
                     continue
                 x, y = i, j
                 while x + 1 < n and land[x + 1][j]:
