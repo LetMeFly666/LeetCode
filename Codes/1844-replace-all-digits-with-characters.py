@@ -8,7 +8,7 @@ class Solution:
     def replaceDigits(self, s: str) -> str:
         ans = []
         for i in range(len(s)):
-            if i % 2:
+            if not i % 2:
                 ans.append(chr(ord(s[i]) + int(s[i + 1])))
             else:
                 ans.append(s[i])
