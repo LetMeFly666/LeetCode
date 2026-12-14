@@ -1937,6 +1937,10 @@ categories: [自用]
 
 [单词添加时间](https://github.com/LetMeFly666/LeetCode/blame/master/Solutions/Other-English-LearningNotes-SomeWords.md)
 
+一些词组：
+
++ bummer: That is a bummer. 真是扫兴。
+
 <details>
 <summary>扇贝音频测试</summary>
 <audio controls src="https://media-audio1.baydn.com/abc_pub_audio/0b64324d07fbeb886df8091532978174.67ef702e136e3a29a0778b1e9b3c8ffa.mp3"></audio>
