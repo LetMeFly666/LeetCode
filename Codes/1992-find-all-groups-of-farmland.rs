@@ -2,13 +2,13 @@
  * @Author: LetMeFly
  * @Date: 2026-12-15 07:47:02
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-15 13:12:43
+ * @LastEditTime: 2026-12-15 13:59:37
  */
 impl Solution {
     pub fn find_farmland(land: Vec<Vec<i32>>) -> Vec<Vec<i32>> {
         let n = land.len();
         let m = land[0].len();
-        let mut ans: Vec<Vec<i32>> = vec![];
+        let mut ans = Vec::new();
         for i in 0..n {
             for j in 0..m {
                 if land[i][j] == 0 || i > 0 && land[i - 1][j] == 1 || j > 0 && land[i][j - 1] == 1 {
