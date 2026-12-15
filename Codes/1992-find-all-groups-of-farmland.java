@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-15 07:47:02
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-15 12:59:16
+ * @LastEditTime: 2026-12-15 13:08:11
  */
 import java.util.List;
 import java.util.ArrayList;
@@ -26,6 +26,6 @@ class Solution {
                 ans.add(new int[]{i, j, x, y});
             }
         }
-        return ans.toArray();
+        return ans.toArray(new int[ans.size()][]);
     }
 }
