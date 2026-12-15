@@ -6,7 +6,7 @@
  */
 pub struct Solution;
 
-include!("1844-replace-all-digits-with-characters.rs");  // 这个fileName是会被脚本替换掉的
+include!("1992-find-all-groups-of-farmland.rs");  // 这个fileName是会被脚本替换掉的
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct TreeNode {
