@@ -2,19 +2,23 @@
 Author: LetMeFly
 Date: 2026-12-14 20:48:50
 LastEditors: LetMeFly.xyz
-LastEditTime: 2026-12-16 09:57:53
+LastEditTime: 2026-12-16 12:50:15
 '''
 import requests
 from html.parser import HTMLParser
 from sys import argv
 from os import listdir, path
+from urllib.parse import urlparse, urljoin
 from datetime import datetime, timezone
 
 
 PROBLEM_DIR = 'AllProblems'
+HOST_NAME = 'https://files.letmefly.xyz'
+problem_suffix_num = ''
 
 
 def get_original_problem_md() -> str:
+    global problem_suffix_num
     if len(argv) > 1:
         problem_suffix_num = argv[1]
     else:
@@ -41,9 +45,26 @@ def extract_image_urls(md: str) -> list[str]:
             super().__init__()
             self.urls = []
         
-        def handle_starttag(self, tag: str, attrs: argv[tuple[str, str | None]]) -> None:
-            return super().handle_starttag(tag, attrs)
+        def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+            if tag.lower() == 'img':
+                src = dict(attrs).get('src')
+                if src:
+                    self.urls.append(src)
     parser = ImageParser()
+    parser.feed(md)
+    return list(dict.fromkeys(parser.urls))
+
+
+"""上传一个图片并返回链接"""
+def upload1pic(url: str) -> str:
+    # pic = requests.get(url).content()
+    name = path.basename(urlparse(url).path)
+    # https://files.letmefly.xyz/d/n/leetcode/2086-1710141384-oLAScv-image.png
+    new_url = urljoin(HOST_NAME, f'/d/n/leetcode/{problem_suffix_num}-{name}')
+    return new_url
+
 
 md = get_original_problem_md()
-
+urls = extract_image_urls(md)
+for url in urls:
+    print(upload1pic(url))
