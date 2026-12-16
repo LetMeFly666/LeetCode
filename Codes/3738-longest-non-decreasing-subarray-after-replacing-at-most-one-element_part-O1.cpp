@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-16 21:05:39
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-16 21:29:55
+ * @LastEditTime: 2026-12-16 21:32:01
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -23,8 +23,8 @@ public:
                 这一段last_end+1到i
             */
             int this_len = i - last_end;
-            if (last_end - 1 >= 0 && nums[last_end - 1] <= nums[i]
-                || i + 1 < n && last_end >= 0 && nums[last_end] <= nums[i + 1]
+            if (last_end - 1 >= 0 && nums[last_end - 1] <= nums[last_end + 1]
+                || last_end + 2 < n && last_end >= 0 && nums[last_end] <= nums[last_end + 2]
             ) {
                 ans = max(ans, last_len + this_len);
             } else {
