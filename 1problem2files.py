@@ -2,9 +2,10 @@
 Author: LetMeFly
 Date: 2026-12-14 20:48:50
 LastEditors: LetMeFly.xyz
-LastEditTime: 2026-12-16 07:57:46
+LastEditTime: 2026-12-16 09:57:53
 '''
 import requests
+from html.parser import HTMLParser
 from sys import argv
 from os import listdir, path
 from datetime import datetime, timezone
@@ -33,6 +34,16 @@ def get_original_problem_md() -> str:
             return f.read()
     return ''
 
+
+def extract_image_urls(md: str) -> list[str]:
+    class ImageParser(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.urls = []
+        
+        def handle_starttag(self, tag: str, attrs: argv[tuple[str, str | None]]) -> None:
+            return super().handle_starttag(tag, attrs)
+    parser = ImageParser()
 
 md = get_original_problem_md()
 
