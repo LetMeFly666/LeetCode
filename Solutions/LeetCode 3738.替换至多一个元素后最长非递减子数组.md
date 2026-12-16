@@ -70,7 +70,7 @@ categories: [题解, LeetCode]
 
 1. $prefix[i] + 1$（替换$nums[i+1]$为$nums[i]$）
 2. $suffix[i] + 1$（替换$nums[i-1]$为$nums[i]$）
-3. $prefix[i-1] + 1 + suffix[i+1]$，当且仅当$prefix[i-1]\leq suffix[i+1]$时成立，此时将$nums[i]$替换为例如$nums[i-1]$即可拼接上两段*非递减数组*
+3. $prefix[i-1] + 1 + suffix[i+1]$，当且仅当$nums[i-1]\leq nums[i+1]$时成立，此时将$nums[i]$替换为例如$nums[i-1]$即可拼接上两段*非递减数组*
 
 且答案不超过数组长度。
 
