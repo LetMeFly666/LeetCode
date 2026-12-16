@@ -14,7 +14,7 @@ public:
         size_t n = nums.size();
         vector<int> suffix(n, 1);
         int ans = 1;
-        for (int i = n - 2; i >= 0; i--) {
+        for (int i = static_cast<int>(n) - 2; i >= 0; i--) {
             if (nums[i] <= nums[i + 1]) {
                 suffix[i] = suffix[i + 1] + 1;
             }
