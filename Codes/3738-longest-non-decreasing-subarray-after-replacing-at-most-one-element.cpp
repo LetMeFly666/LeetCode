@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-16 20:47:35
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-16 21:38:52
+ * @LastEditTime: 2026-12-16 21:05:07
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -23,9 +23,9 @@ public:
         int prefix = 1;
         for (size_t i = 1; i < n; i++) {
             // prefix是到i-1的prefix
-            if (i + 1 < n && nums[i - 1] <= nums[i + 1]) {
-                ans = max(ans, prefix + 1 + suffix[i + 1]);
-            }
+            ans = max(ans, prefix + 1 + 
+                (i + 1 < n && nums[i - 1] <= nums[i + 1] ? suffix[i + 1] : 0)
+            );
             if (nums[i] >= nums[i - 1]) {
                 prefix++;
             } else {
