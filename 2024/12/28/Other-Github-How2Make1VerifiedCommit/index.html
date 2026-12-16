@@ -304,7 +304,7 @@
 <h2 id="How-2-verify-1-commit"><a href="#How-2-verify-1-commit" class="headerlink" title="How 2 verify 1 commit"></a>How 2 verify 1 commit</h2><p>我对一次commit通过ssh密钥进行了签名，那么我如何<strong>验证</strong>这次签名呢？</p>
 <p>首先需要创建一个签名验证文件，例如<code>C:\Users\{username}\.ssh\allowed_signers</code>。</p>
 <p>对于一个ssh公钥(例如<code>C:\Users\{username}\.ssh\id_rsa.pub</code>)，格式是这样的：</p>
-<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs dart">ssh-<span class="hljs-title function_">rsa</span>(也有可能是ssh-ed25519等) <span class="hljs-title class_">NzaC1lZDI1NTE5AAAAAC3NzaC1lZDI1NTE5AAAAI</span>...很长一串... <span class="hljs-title class_">Tisfy</span><span class="hljs-meta">@qq</span>.com<br></code></pre></td></tr></table></figure>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs dart">ssh-<span class="hljs-title function_">rsa</span>(也有可能是ssh-ed25519等) <span class="hljs-title class_">NzaC1lZDI1NTE5AAAAAC3NzaC1lZDI1NTE5AAAAI</span>...很长一串... <span class="hljs-title class_">Tisfy</span><span class="hljs-meta">@qq.com</span><br></code></pre></td></tr></table></figure>
 
 <p>也就是<code>加密算法 公钥数据 邮箱</code>。</p>
 <p>我们要调换一下顺序为<code>邮箱 加密算法 公钥数据</code>并放到<code>allowed_signers</code>(或其他)新文件中。</p>
@@ -316,10 +316,10 @@
 
 <h2 id="如何对一个commit重新签名"><a href="#如何对一个commit重新签名" class="headerlink" title="如何对一个commit重新签名"></a>如何对一个commit重新签名</h2><p>假设你已经配置好了签名方式：</p>
 <p>对最新一次提交重新签名：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">git commit --amend -S --no-edit<br></code></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">git commit <span class="hljs-attr">--amend</span> <span class="hljs-attr">-S</span> <span class="hljs-attr">--no-edit</span><br></code></pre></td></tr></table></figure>
 
 <p>对历史提交重新签名：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">git filter-branch -f --commit-filter <span class="hljs-string">&#x27;git commit-tree -S &quot;$@&quot;;&#x27;</span> &lt;commit-range&gt;<br><span class="hljs-comment"># &lt;commit-range&gt;是重新签名的commit范围，例如HEAD~3..HEAD</span><br><span class="hljs-comment"># 若是当前分支的所有commit，可将&lt;commit-range&gt;设为HEAD</span><br></code></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">git filter-branch <span class="hljs-attr">-f</span> <span class="hljs-attr">--commit-filter</span> <span class="hljs-string">&#x27;git commit-tree -S &quot;$@&quot;;&#x27;</span> &lt;commit-range&gt;<br><span class="hljs-comment"># &lt;commit-range&gt;是重新签名的commit范围，例如HEAD~3..HEAD</span><br><span class="hljs-comment"># 若是当前分支的所有commit，可将&lt;commit-range&gt;设为HEAD</span><br></code></pre></td></tr></table></figure>
 
 <h2 id="End"><a href="#End" class="headerlink" title="End"></a>End</h2><p>但是注意，git版本大于等于2.41才支持上述配置。</p>
 <center><font size="6px" face="Ink Free">The Real End, Thanks!</font></center>

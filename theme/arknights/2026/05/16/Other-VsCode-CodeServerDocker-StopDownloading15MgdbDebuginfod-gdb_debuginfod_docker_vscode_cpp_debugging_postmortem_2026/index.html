@@ -198,7 +198,7 @@ document.addEventListener("pjax:complete", reset);reset()})</script><meta name="
 
 <p>目录存在。</p>
 <p>而且：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">du</span> -h ~/.cache/debuginfod_client</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">du</span> <span class="attr">-h</span> ~/.cache/debuginfod_client</span><br></pre></td></tr></table></figure>
 
 <p>能看到：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">15M /home/coder/.cache/debuginfod_client/289d812be7557bb66c6cfdd6e429614136188789</span><br></pre></td></tr></table></figure>
@@ -221,13 +221,13 @@ document.addEventListener("pjax:complete", reset);reset()})</script><meta name="
 <p>后来通过实验推翻。</p>
 <hr>
 <h1 id="第八阶段：关键实验"><a href="#第八阶段：关键实验" class="headerlink" title="第八阶段：关键实验"></a>第八阶段：关键实验</h1><p>做了一个非常重要的实验：</p>
-<h2 id="1-删除-cache"><a href="#1-删除-cache" class="headerlink" title="1. 删除 cache"></a>1. 删除 cache</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">rm</span> -rf ~/.cache/debuginfod_client/289d812be7557bb66c6cfdd6e429614136188789/</span><br></pre></td></tr></table></figure>
+<h2 id="1-删除-cache"><a href="#1-删除-cache" class="headerlink" title="1. 删除 cache"></a>1. 删除 cache</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">rm</span> <span class="attr">-rf</span> ~/.cache/debuginfod_client/289d812be7557bb66c6cfdd6e429614136188789/</span><br></pre></td></tr></table></figure>
 
 <h2 id="2-再次-debug"><a href="#2-再次-debug" class="headerlink" title="2. 再次 debug"></a>2. 再次 debug</h2><p>结果：</p>
 <figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Downloading 15.52 M separate debug info for /lib64/libstdc++.so.6...</span><br><span class="line">Download failed: Timer expired.</span><br><span class="line">Continuing without separate debug info for /lib64/libstdc++.so.6.</span><br></pre></td></tr></table></figure>
 
 <h2 id="3-检查-cache"><a href="#3-检查-cache" class="headerlink" title="3. 检查 cache"></a>3. 检查 cache</h2><p>结果：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">du</span> -h ~/.cache/debuginfod_client</span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">du</span> <span class="attr">-h</span> ~/.cache/debuginfod_client</span><br></pre></td></tr></table></figure>
 
 <p>大小并没有增加。</p>
 <hr>
