@@ -3,6 +3,7 @@ title: 1992.找到所有的农场组：找左上角+两个方向遍历
 date: 2026-12-15 13:59:54
 tags: [题解, LeetCode, 中等, 深度优先搜索, 广度优先搜索, 数组, 矩阵, 遍历]
 categories: [题解, LeetCode]
+index_img: https://files.letmefly.xyz/d/n/leetcode/1992-screenshot-2021-07-27-at-12-32-24-copy-of-diagram-drawio-diagrams-net.png
 ---
 
 # 【LetMeFly】1992.找到所有的农场组：找左上角+两个方向遍历
@@ -19,7 +20,7 @@ categories: [题解, LeetCode]
 
 <p><strong>示例 1：</strong></p>
 
-<p><img alt="" src="https://assets.leetcode.com/uploads/2021/07/27/screenshot-2021-07-27-at-12-23-15-copy-of-diagram-drawio-diagrams-net.png" style="width: 300px; height: 300px;"></p>
+<p><img alt="" src="https://files.letmefly.xyz/d/n/leetcode/screenshot-2021-07-27-at-12-23-15-copy-of-diagram-drawio-diagrams-net.png" style="width: 300px; height: 300px;"></p>
 
 <pre><b>输入：</b>land = [[1,0,0],[0,1,1],[0,1,1]]
 <b>输出：</b>[[0,0,0,0],[1,1,2,2]]
@@ -30,7 +31,7 @@ categories: [题解, LeetCode]
 
 <p><strong>示例 2：</strong></p>
 
-<p><img alt="" src="https://assets.leetcode.com/uploads/2021/07/27/screenshot-2021-07-27-at-12-30-26-copy-of-diagram-drawio-diagrams-net.png" style="width: 200px; height: 200px;"></p>
+<p><img alt="" src="https://files.letmefly.xyz/d/n/leetcode/screenshot-2021-07-27-at-12-30-26-copy-of-diagram-drawio-diagrams-net.png" style="width: 200px; height: 200px;"></p>
 
 <pre><b>输入：</b>land = [[1,1],[1,1]]
 <b>输出：</b>[[0,0,1,1]]
@@ -40,7 +41,7 @@ categories: [题解, LeetCode]
 
 <p><strong>示例 3：</strong></p>
 
-<p><img alt="" src="https://assets.leetcode.com/uploads/2021/07/27/screenshot-2021-07-27-at-12-32-24-copy-of-diagram-drawio-diagrams-net.png" style="width: 100px; height: 100px;"></p>
+<p><img alt="" src="https://files.letmefly.xyz/d/n/leetcode/screenshot-2021-07-27-at-12-32-24-copy-of-diagram-drawio-diagrams-net.png" style="width: 100px; height: 100px;"></p>
 
 <pre><b>输入：</b>land = [[0]]
 <b>输出：</b>[]
