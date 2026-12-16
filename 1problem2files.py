@@ -2,7 +2,7 @@
 Author: LetMeFly
 Date: 2026-12-14 20:48:50
 LastEditors: LetMeFly.xyz
-LastEditTime: 2026-12-16 20:27:18
+LastEditTime: 2026-12-16 20:40:08
 '''
 import requests
 from html.parser import HTMLParser
@@ -58,7 +58,7 @@ def extract_image_urls(md: str) -> list[str]:
 
 """上传一个图片并返回链接"""
 def upload1pic(url: str) -> str:
-    pic = requests.get(url)
+    pic = requests.get(url, timeout=30)
     pic.raise_for_status()
 
     name = path.basename(urlparse(url).path)
@@ -85,6 +85,7 @@ def upload1pic(url: str) -> str:
             'file_modified_at': last_modified,
             'token': UPLOAD_TOKEN,
         },
+        timeout=60,
     )
     resp.raise_for_status()
     print(resp.json())
