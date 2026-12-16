@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-16 21:05:39
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-16 21:26:53
+ * @LastEditTime: 2026-12-16 21:28:23
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -14,7 +14,7 @@ public:
         int n = nums.size();
         int last_end = -1, last_len = 0;
         int ans = 0;
-        for (int i = 0; i < n;) {
+        for (int i = 0; i < n; i++) {
             while (i + 1 < n && nums[i + 1] <= nums[i]) {
                 i++;
             }
