@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-16 20:47:35
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-16 20:59:18
+ * @LastEditTime: 2026-12-16 21:05:07
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -12,16 +12,14 @@ class Solution {
 public:
     int longestSubarray(vector<int>& nums) {
         size_t n = nums.size();
-        if (n == 1) {
-            return 1;
-        }
         vector<int> suffix(n, 1);
+        int ans = 1;
         for (int i = n - 2; i >= 0; i--) {
             if (nums[i] <= nums[i + 1]) {
                 suffix[i] = suffix[i + 1] + 1;
             }
+            ans = max(ans, suffix[i + 1] + 1);
         }
-        int ans = suffix[1] + 1;
         int prefix = 1;
         for (size_t i = 1; i < n; i++) {
             // prefix是到i-1的prefix
@@ -43,6 +41,11 @@ public:
 [1,2,3,1,2]
 
 4
+*/
+/*
+[7,4,-10,2]
+
+3
 */
 int main() {
     string s;
