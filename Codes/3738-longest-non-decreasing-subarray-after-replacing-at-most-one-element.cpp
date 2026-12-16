@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-16 20:47:35
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-16 20:56:37
+ * @LastEditTime: 2026-12-16 20:59:18
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -15,9 +15,8 @@ public:
         if (n == 1) {
             return 1;
         }
-        vector<int> suffix(n + 1, 1);
-        suffix.back() = 0;
-        for (size_t i = n - 2; i >= 0; i--) {
+        vector<int> suffix(n, 1);
+        for (int i = n - 2; i >= 0; i--) {
             if (nums[i] <= nums[i + 1]) {
                 suffix[i] = suffix[i + 1] + 1;
             }
@@ -26,7 +25,9 @@ public:
         int prefix = 1;
         for (size_t i = 1; i < n; i++) {
             // prefix是到i-1的prefix
-            ans = max(ans, prefix + 1 + suffix[i + 1]);
+            ans = max(ans, prefix + 1 + 
+                (i + 1 < n && nums[i - 1] <= nums[i + 1] ? suffix[i + 1] : 0)
+            );
             if (nums[i] >= nums[i - 1]) {
                 prefix++;
             } else {
@@ -36,3 +37,20 @@ public:
         return ans;
     }
 };
+
+#ifdef _DEBUG
+/*
+[1,2,3,1,2]
+
+4
+*/
+int main() {
+    string s;
+    while (cin >> s) {
+        vector<int> v = stringToVector(s);
+        Solution sol;
+        cout << sol.longestSubarray(v) << endl;
+    }
+    return 0;
+}
+#endif
