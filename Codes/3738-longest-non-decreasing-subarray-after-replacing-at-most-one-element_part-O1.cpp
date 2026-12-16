@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-16 21:05:39
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-16 21:28:23
+ * @LastEditTime: 2026-12-16 21:29:55
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -15,7 +15,7 @@ public:
         int last_end = -1, last_len = 0;
         int ans = 0;
         for (int i = 0; i < n; i++) {
-            while (i + 1 < n && nums[i + 1] <= nums[i]) {
+            while (i + 1 < n && nums[i + 1] >= nums[i]) {
                 i++;
             }
             /*
@@ -36,3 +36,25 @@ public:
         return min(ans, n);
     }
 };
+
+#ifdef _DEBUG
+/*
+[1,2,3,1,2]
+
+4
+*/
+/*
+[7,4,-10,2]
+
+3
+*/
+int main() {
+    string s;
+    while (cin >> s) {
+        vector<int> v = stringToVector(s);
+        Solution sol;
+        cout << sol.longestSubarray(v) << endl;
+    }
+    return 0;
+}
+#endif
