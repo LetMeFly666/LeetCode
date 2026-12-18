@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-19 07:41:02
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-19 07:44:57
+ * @LastEditTime: 2026-12-19 07:46:07
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -15,11 +15,8 @@ public:
             if (s[is] != words[iw1][iw2]) {
                 return false;
             }
-            if (++iw2 == words[iw1].size()) {
-                iw1++;
-                if (iw1 == words.size()) {
-                    return false;
-                }
+            if (++iw2 == words[iw1].size() && ++iw1 == words.size()) {
+                return false;
             }
         }
         return true;
