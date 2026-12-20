@@ -14,7 +14,7 @@ public:
         int ns = s.size(), nw = words.size();
         for (int is = 0, iw = 0; iw < nw; iw++) {
             // s[is:x] == words[iw]
-            for (int i = 0; i < words[nw].size(); i++) {
+            for (int i = 0; i < words[iw].size(); i++) {
                 if (is + i >= ns || s[is + i] != words[iw][i]) {
                     return false;
                 }
