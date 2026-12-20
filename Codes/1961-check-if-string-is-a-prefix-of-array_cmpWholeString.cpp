@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-19 07:41:02
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-21 07:48:00
+ * @LastEditTime: 2026-12-21 07:50:13
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -18,6 +18,9 @@ public:
                 if (is + i >= ns || s[is + i] != words[iw][i]) {
                     return false;
                 }
+            }
+            if (is == ns) {
+                return true;
             }
         }
         return true;
