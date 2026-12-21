@@ -49,9 +49,11 @@ s 可以由 "i"、"love" 和 "leetcode" 相连得到。
     
 ## 解题方法：双指针
 
+两种思路：
+
 ### 思路一
 
-两种思路，一种是一个指针指向字符串`s`，另外两个指针指向`words`（第几个单词的第几个字符），以`s`的指针每次移动一个位置为主，如果`words`的指针对应的元素无法匹配则返回`false`。
+一种是一个指针指向字符串`s`，另外两个指针指向`words`（第几个单词的第几个字符），以`s`的指针每次移动一个位置为主，如果`words`的指针对应的元素无法匹配则返回`false`。
 
 注意如果`s`指针移动到了某单词末尾要尝试移动到下一个单词的开头（如果没有下一个单词了直接返回`false`）。
 
@@ -59,16 +61,18 @@ s 可以由 "i"、"love" 和 "leetcode" 相连得到。
 
 ### 思路二
 
-
+另一种思路是主要移动`words`的指针，对于当前`word`，`s`待匹配部分必须正好完全匹配上。否则返回`false`。
 
 ### 小对比
 
-思路一
+如果题目换成：`s`必须匹配完但`words`的`word`可以不完全匹配，
+
+那么思路一直接把最终的判断依据由“是否正好移动到一个单词末尾”改为“true”就很方便。
 
 ### 时空复杂度
 
-+ 时间复杂度$O(N^2)$
-+ 空间复杂度$O(N\log N)$
++ 时间复杂度$O(len(s))$
++ 空间复杂度$O(1)$
 
 ## AC代码
 
@@ -126,6 +130,6 @@ public:
 
 ## End
 
-> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/--------------------------)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/19/LeetCode%201961.%E6%A3%80%E6%9F%A5%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%98%AF%E5%90%A6%E4%B8%BA%E6%95%B0%E7%BB%84%E5%89%8D%E7%BC%80/)哦~
+> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/172834665)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/19/LeetCode%201961.%E6%A3%80%E6%9F%A5%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%98%AF%E5%90%A6%E4%B8%BA%E6%95%B0%E7%BB%84%E5%89%8D%E7%BC%80/)哦~
 >
 > 千篇源码题解[已开源](https://github.com/LetMeFly666/LeetCode)
