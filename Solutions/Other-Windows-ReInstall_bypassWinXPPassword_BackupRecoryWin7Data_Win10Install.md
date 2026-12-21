@@ -43,7 +43,7 @@ diskutil list external  # 确认USB是/dev/disk4
 sudo ventoy2disk -i /dev/disk4
 ```
 
-结果`ventoy2disk`下载最新版的Ventoy 1.1.17很慢，故手动从[Ventoy Releases](https://github.com/ventoy/Ventoy/releases)下载了最新版[ventoy-1.1.17-linux.tar.gz](https://github.com/ventoy/Ventoy/releases/download/v1.1.17/ventoy-1.1.17-linux.tar.gz)，解压得到了`ventoy-1.1.17`文件夹，之后指定ventoy的位置并制作启动盘：
+结果`ventoy2disk`下载最新版的Ventoy 1.1.17很慢，故手动从[Ventoy Releases](https://github.com/ventoy/Ventoy/releases)下载了最新版[ventoy-1.1.17-linux.tar.gz](https://github.com/ventoy/Ventoy/releases/download/v1.1.17/ventoy-1.1.17-linux.tar.gz)（2026.12.18最新版[1.1.19](https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-linux.tar.gz)），解压得到了`ventoy-1.1.17`文件夹，之后指定ventoy的位置并制作启动盘：
 
 ```bash
 sudo ventoy2disk -i /dev/disk4 --pack ~/Downloads/ventoy-1.1.17
