@@ -69,38 +69,12 @@ s 可以由 "i"、"love" 和 "leetcode" 相连得到。
 
 那么思路一直接把最终的判断依据由“是否正好移动到一个单词末尾”改为“true”就很方便。
 
-### 时空复杂度
+## 时空复杂度
 
 + 时间复杂度$O(len(s))$
 + 空间复杂度$O(1)$
 
 ## AC代码
-
-### C++ —— 思路二
-
-```cpp
-/*
- * @LastEditTime: 2026-12-21 07:54:25
- */
-class Solution {
-public:
-    bool isPrefixString(const string& s, const vector<string>& words) {
-        int ns = s.size(), nw = words.size();
-        for (int is = 0, iw = 0; iw < nw; iw++) {
-            // s[is:x] == words[iw]
-            for (int i = 0; i < words[iw].size(); i++, is++) {
-                if (is >= ns || s[is] != words[iw][i]) {
-                    return false;
-                }
-            }
-            if (is == ns) {
-                return true;
-            }
-        }
-        return false;
-    }
-};
-```
 
 ### C++ —— 思路一
 
@@ -124,6 +98,32 @@ public:
             }
         }
         return iw2 == words[iw1].size();
+    }
+};
+```
+
+### C++ —— 思路二
+
+```cpp
+/*
+ * @LastEditTime: 2026-12-21 07:54:25
+ */
+class Solution {
+public:
+    bool isPrefixString(const string& s, const vector<string>& words) {
+        int ns = s.size(), nw = words.size();
+        for (int is = 0, iw = 0; iw < nw; iw++) {
+            // s[is:x] == words[iw]
+            for (int i = 0; i < words[iw].size(); i++, is++) {
+                if (is >= ns || s[is] != words[iw][i]) {
+                    return false;
+                }
+            }
+            if (is == ns) {
+                return true;
+            }
+        }
+        return false;
     }
 };
 ```
