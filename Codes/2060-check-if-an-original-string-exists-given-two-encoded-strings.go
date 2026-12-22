@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-22 13:53:48
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-22 14:15:07
+ * @LastEditTime: 2026-12-23 07:55:17
  */
 package main
 
@@ -63,7 +63,7 @@ func dfs2060(i, j, diff int) bool {
 }
 
 func possiblyEquals(s1 string, s2 string) bool {
-    n2060, m2060 = len(s1), len(s2)
+	n2060, m2060 = len(s1), len(s2)
 	s12060, s22060 = s1, s2
 	cache2060 = make(map[int]struct{})
 	return dfs2060(0, 0, 0)
