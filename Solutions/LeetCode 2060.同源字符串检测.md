@@ -125,6 +125,7 @@ categories: [题解, LeetCode]
 3. 同理如果`diff < 0`且`s1[i]`是字母则`dfs(i+1, j, diff+1)`。
 4. 如果`diff == 0`且`s1[i]`和`s2[j]`都是字母**且相同**，则`s1[i]`和`s2[j]`都消耗掉，继续看`dfs(i+1, j+1, diff)`。
 5. 如果以上任一`dfs`返回`true`则返回`true`，否则返回`false`。
+6. 终止条件：`i == len(s1)`且`j == len(s2)`且`diff == 0`则返回`true`。
 
 记得记忆化一下防止重复计算。
 
