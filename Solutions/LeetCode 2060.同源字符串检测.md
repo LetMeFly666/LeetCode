@@ -132,7 +132,7 @@ categories: [题解, LeetCode]
 
 ## 时空复杂度
 
-+ 时间复杂度$O(len(s1)\times len(s2)\times d\times C^d)$，其中$d=3$最多连续三个数字，$C=10$因为个位数字一共有$10$个。$C^d$来自`diff`，因为最多三个连续数字把`diff`变成$[-999, 999]$，接下来一定要开始处理字母。
++ 时间复杂度$O(len(s1)\times len(s2)\times d\times C^d)$，其中$d=3$最多连续三个数字，$C=10$因为个位数字一共有$10$个。$C^d$来自`diff`，因为最多三个连续数字把`diff`变成$[-999, 999]$，接下来一定要开始处理字母，且接下来的那个（或那些）字母被另一个字符串消耗掉之前不会处理下一个数字。
 + 空间复杂度$O(len(s1)\times len(s2)\times C^d)$
 
 ## AC代码
@@ -304,6 +304,6 @@ func possiblyEquals(s1 string, s2 string) bool {
 
 ## End
 
-> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/--------------------------)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/22/LeetCode%202060.%E5%90%8C%E6%BA%90%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%A3%80%E6%B5%8B/)哦~
+> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/172921482)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/22/LeetCode%202060.%E5%90%8C%E6%BA%90%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%A3%80%E6%B5%8B/)哦~
 >
 > 千篇源码题解[已开源](https://github.com/LetMeFly666/LeetCode)
