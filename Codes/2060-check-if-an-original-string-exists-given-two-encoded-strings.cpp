@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-22 09:56:27
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-22 13:06:25
+ * @LastEditTime: 2026-12-22 13:10:27
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -27,10 +27,6 @@ private:
         if (i == n && j == m && diff == 0) {
             return true;
         }
-        if (i >= n || j >= m) {
-            cache.insert(key);
-            return false;
-        }
 
         int num = 0, i2 = i;
         while (i2 < n && isdigit(s1[i2])) {
@@ -49,11 +45,11 @@ private:
             }
         }
 
-        if (diff > 0 && !isdigit(s2[j]) && dfs(i, j + 1, diff - 1)) {
+        if (diff > 0 && j < m && !isdigit(s2[j]) && dfs(i, j + 1, diff - 1)) {
             return true;
-        } else if (diff < 0 && !isdigit(s1[i]) && dfs(i + 1, j, diff + 1)) {
+        } else if (diff < 0 && i < n && !isdigit(s1[i]) && dfs(i + 1, j, diff + 1)) {
             return true;
-        } else if (!isdigit(s1[i]) && !isdigit(s2[j]) && s1[i] == s2[j] && dfs(i + 1, j + 1, diff)) {
+        } else if (i < n && j < m && !isdigit(s1[i]) && !isdigit(s2[j]) && s1[i] == s2[j] && dfs(i + 1, j + 1, diff)) {
             return true;
         }
 
