@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-22 09:56:27
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-22 13:10:27
+ * @LastEditTime: 2026-12-22 13:13:13
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -49,7 +49,7 @@ private:
             return true;
         } else if (diff < 0 && i < n && !isdigit(s1[i]) && dfs(i + 1, j, diff + 1)) {
             return true;
-        } else if (i < n && j < m && !isdigit(s1[i]) && !isdigit(s2[j]) && s1[i] == s2[j] && dfs(i + 1, j + 1, diff)) {
+        } else if (diff == 0 && i < n && j < m && !isdigit(s1[i]) && !isdigit(s2[j]) && s1[i] == s2[j] && dfs(i + 1, j + 1, diff)) {
             return true;
         }
 
@@ -77,6 +77,12 @@ x94
 x14
 
 
+*/
+/*
+98u8v8v8v89u888u998v88u98v88u9v99u989v8u
+9v898u98v888v89v998u98v9v888u9v899v998u9
+
+false
 */
 int main() {
     string a, b;
