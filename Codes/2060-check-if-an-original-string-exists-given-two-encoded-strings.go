@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-22 13:53:48
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-22 14:07:07
+ * @LastEditTime: 2026-12-22 14:15:07
  */
 package main
 
@@ -15,7 +15,7 @@ func val2key2060(i, j, diff int) int {
 }
 
 func isdigit2060(a byte) bool {
-	return '0' <= a && a <= 'z'
+	return '0' <= a && a <= '9'
 }
 
 func dfs2060(i, j, diff int) bool {
