@@ -1,11 +1,11 @@
 ---
-title: 2060.同源字符串检测
+title: 2060.同源字符串检测：深度优先搜索（记忆化搜索）
 date: 2026-12-22 18:14:36
-tags: [题解, LeetCode, 困难, 字符串, 动态规划]
+tags: [题解, LeetCode, 困难, 字符串, 深度优先搜索, DFS, 记忆化搜索]
 categories: [题解, LeetCode]
 ---
 
-# 【LetMeFly】2060.同源字符串检测
+# 【LetMeFly】2060.同源字符串检测：深度优先搜索（记忆化搜索）
 
 力扣题目链接：[https://leetcode.cn/problems/check-if-an-original-string-exists-given-two-encoded-strings/](https://leetcode.cn/problems/check-if-an-original-string-exists-given-two-encoded-strings/)
 
@@ -106,9 +106,20 @@ categories: [题解, LeetCode]
 
 
     
-## 解题方法：xx
+## 解题方法：记忆化搜索
 
-11111
+思考过程：
+
+写一个函数`dfs(i, j)`表示字符串`s1[i:]`和`s2[j:]`是否可以匹配。
+
+那么如果遇到数字了怎么办呢？
+
+1. 先考虑`s1`遇到了一个数字的情况，那这个数字是几就需要消耗掉`s2`几个字符。递归到`dfs(i+1, j)`时候怎么表示呢？可以再增加一个参数`diff`变成`dfs(i, j, diff)`，表示`s2[j:]`再消耗`diff`个字符后能否和`s1[i:]`**匹配**。
+2. 如果`s1`遇到了多个数字（例如`123`），则`1`、`12`、`123`都试试，分别进行dfs，任意一个为`true`则返回`true`。
+3. 如果`s2`遇到的是数字，同理。
+
+现在问题变成了怎么进行字符匹配。
+
 
 + 时间复杂度$O(N^2)$
 + 空间复杂度$O(N\log N)$
