@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-22 09:56:27
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-22 12:55:56
+ * @LastEditTime: 2026-12-22 13:06:25
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -15,7 +15,7 @@ private:
     unordered_set<int> cache;
 
     int val2key(int i, int j, int diff) {
-        return i * 41 + j * 1681 + diff;
+        return i + j * 41 + diff * 1681;
     }
     
     bool dfs(int i, int j, int diff) {
@@ -23,8 +23,13 @@ private:
         if (cache.count(key)) {
             return false;
         }
+        // printf("(%d, %d, %d)\n", i, j, diff);
         if (i == n && j == m && diff == 0) {
             return true;
+        }
+        if (i >= n || j >= m) {
+            cache.insert(key);
+            return false;
         }
 
         int num = 0, i2 = i;
@@ -70,6 +75,12 @@ internationalization
 i18n
 
 true
+*/
+/*
+x94
+x14
+
+
 */
 int main() {
     string a, b;
