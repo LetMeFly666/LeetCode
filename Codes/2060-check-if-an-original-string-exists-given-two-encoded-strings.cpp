@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-22 09:56:27
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-22 12:37:56
+ * @LastEditTime: 2026-12-22 12:44:59
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -12,7 +12,7 @@ class Solution {
 private:
     int n, m;
     string s1, s2;
-    unordered_map<int, bool> cache;
+    unordered_set<int> cache;
 
     int val2key(int i, int j, int diff) {
         return i * 41 + j * 1681 + diff;
@@ -20,23 +20,40 @@ private:
     
     bool dfs(int i, int j, int diff) {
         int key = val2key(i, j, diff);
-        unordered_map<int, bool>::iterator it = cache.find(key);
-        if (it != cache.end()) {
-            return it->second;
+        if (cache.count(key)) {
+            return false;
         }
         if (i == n && j == m && diff == 0) {
-            return cache[key] = true;
+            return true;
         }
 
         int num = 0, i2 = i;
         while (i2 < n && isdigit(s1[i2])) {
             num = num * 10 + s1[i2] - '0';
             if (dfs(i2, j, diff + num)) {
-                return cache[key] = true;
+                return true;
+            }
+            i2++;
+        }
+        num = 0, i2 = j;
+        while (i2 < m && isdigit(s2[i2])) {
+            num = num * 10 + s2[i2] - '0';
+            if (dfs(i, i2, diff - num)) {
+                return true;
             }
             i2++;
         }
 
+        if (diff > 0 && isdigit(s2[j]) && dfs(i, j + 1, diff - 1)) {
+            return true;
+        } else if (diff < 0 && isdigit(s1[i]) && dfs(i + 1, j, diff + 1)) {
+            return true;
+        } else if (isdigit(s1[i]) && isdigit(s2[j]) && s1[i] == s2[j] && dfs(i + 1, j + 1, diff)) {
+            return true;
+        }
+
+        cache.insert(key);
+        return false;
     }
 public:
     bool possiblyEquals(string s1, string s2) {
