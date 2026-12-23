@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-23 12:58:50
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-23 17:38:51
+ * @LastEditTime: 2026-12-23 17:41:24
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -17,10 +17,9 @@ public:
         ll ans = 0;
         ll f = 0;
         for (int i = 0, n = s.size(); i < n; i++) {
-            ll new_f = f + i - last[s[i] - 'a'];
-            ans += new_f;
+            f = f + i - last[s[i] - 'a'];
+            ans += f;
             last[s[i] - 'a'] = i;
-            f = new_f;
         }
         return ans;
     }
