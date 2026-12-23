@@ -6,7 +6,7 @@
  */
 pub struct Solution;
 
-include!("1992-find-all-groups-of-farmland.rs");  // 这个fileName是会被脚本替换掉的
+include!("2262-total-appeal-of-a-string.rs");  // 这个fileName是会被脚本替换掉的
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct TreeNode {
