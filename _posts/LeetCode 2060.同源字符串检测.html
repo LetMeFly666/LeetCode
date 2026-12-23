@@ -1,0 +1,494 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="https://web.letmefly.xyz/favicon.ico">
+  <link rel="icon" href="https://web.letmefly.xyz/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="&lt;a href=&#34;https://letmefly.xyz&#34;&gt;Tisfy&lt;/a&gt;">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="【LetMeFly】2060.同源字符串检测：深度优先搜索（记忆化搜索）力扣题目链接：https:&#x2F;&#x2F;leetcode.cn&#x2F;problems&#x2F;check-if-an-original-string-exists-given-two-encoded-strings&#x2F; 原字符串由小写字母组成，可以按下述步骤编码：   	任意将其 分割 为由若干 非空 子字符串组成的一个 序列 。 	任意选择序列中的">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2060.同源字符串检测：深度优先搜索（记忆化搜索）">
+<meta property="og:url" content="https://blog.letmefly.xyz/_posts/LeetCode%202060.%E5%90%8C%E6%BA%90%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%A3%80%E6%B5%8B.html">
+<meta property="og:site_name" content="Tisfy的LeetCode题解等博客">
+<meta property="og:description" content="【LetMeFly】2060.同源字符串检测：深度优先搜索（记忆化搜索）力扣题目链接：https:&#x2F;&#x2F;leetcode.cn&#x2F;problems&#x2F;check-if-an-original-string-exists-given-two-encoded-strings&#x2F; 原字符串由小写字母组成，可以按下述步骤编码：   	任意将其 分割 为由若干 非空 子字符串组成的一个 序列 。 	任意选择序列中的">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-22T10:14:36.000Z">
+<meta property="article:modified_time" content="2026-12-23T00:00:11.000Z">
+<meta property="article:author" content="&lt;a href&#x3D;&quot;https:&#x2F;&#x2F;letmefly.xyz&quot;&gt;Tisfy&lt;&#x2F;a&gt;">
+<meta property="article:tag" content="DFS">
+<meta property="article:tag" content="LeetCode">
+<meta property="article:tag" content="困难">
+<meta property="article:tag" content="字符串">
+<meta property="article:tag" content="深度优先搜索">
+<meta property="article:tag" content="记忆化搜索">
+<meta property="article:tag" content="题解">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>2060.同源字符串检测：深度优先搜索（记忆化搜索） - Tisfy的LeetCode题解等博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.letmefly.xyz","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":25,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+  <script src="https://web.letmefly.xyz/Links/Common.js"></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 60vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LetLeet Blog</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+        <li class="nav-item" id="letmefly-goto-arknights">
+          <a class="nav-link" target="_self" href="javascript:;" aria-label="GotoTheme Arknights" title="切换为明日方舟主题">
+            <i class="iconfont icon-codepen-fill"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="2060.同源字符串检测：深度优先搜索（记忆化搜索）"></span>
+          
+        </div>
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      <div class="container nopadding-x-md">
+        <div id="board"
+          >
+          
+          <div class="container">
+            <div class="row">
+              <div class="col-12 col-md-10 m-auto">
+                
+
+<article class="page-content">
+  <h1 id="【LetMeFly】2060-同源字符串检测：深度优先搜索（记忆化搜索）"><a href="#【LetMeFly】2060-同源字符串检测：深度优先搜索（记忆化搜索）" class="headerlink" title="【LetMeFly】2060.同源字符串检测：深度优先搜索（记忆化搜索）"></a>【LetMeFly】2060.同源字符串检测：深度优先搜索（记忆化搜索）</h1><p>力扣题目链接：<a target="_blank" rel="noopener" href="https://leetcode.cn/problems/check-if-an-original-string-exists-given-two-encoded-strings/">https://leetcode.cn/problems/check-if-an-original-string-exists-given-two-encoded-strings/</a></p>
+<p>原字符串由小写字母组成，可以按下述步骤编码：</p>
+
+<ul>
+	<li>任意将其 <strong>分割</strong> 为由若干 <strong>非空</strong> 子字符串组成的一个 <strong>序列</strong> 。</li>
+	<li>任意选择序列中的一些元素（也可能不选择），然后将这些元素替换为元素各自的长度（作为一个数字型的字符串）。</li>
+	<li>重新 <strong>顺次连接</strong> 序列，得到编码后的字符串。</li>
+</ul>
+
+<p>例如，编码 <code>"abcdefghijklmnop"</code> 的一种方法可以描述为：</p>
+
+<ul>
+	<li>将原字符串分割得到一个序列：<code>["ab", "cdefghijklmn", "o", "p"]</code> 。</li>
+	<li>选出其中第二个和第三个元素并分别替换为它们自身的长度。序列变为 <code>["ab", "12", "1", "p"]</code> 。</li>
+	<li>重新顺次连接序列中的元素，得到编码后的字符串：<code>"ab121p"</code> 。</li>
+</ul>
+
+<p>给你两个编码后的字符串 <code>s1</code> 和 <code>s2</code> ，由小写英文字母和数字 <code>1-9</code> 组成。如果存在能够同时编码得到 <code>s1</code> 和 <code>s2</code> 原字符串，返回 <code>true</code> ；否则，返回 <code>false</code>。</p>
+
+<p><strong>注意：</strong>生成的测试用例满足 <code>s1</code> 和 <code>s2</code> 中连续数字数不超过 <code>3</code> 。</p>
+
+<p>&nbsp;</p>
+
+<p><strong>示例 1：</strong></p>
+
+<pre><strong>输入：</strong>s1 = "internationalization", s2 = "i18n"
+<strong>输出：</strong>true
+<strong>解释：</strong>"internationalization" 可以作为原字符串
+- "internationalization" 
+  -&gt; 分割：      ["internationalization"]
+  -&gt; 不替换任何元素
+  -&gt; 连接：      "internationalization"，得到 s1
+- "internationalization"
+  -&gt; 分割：      ["i", "nternationalizatio", "n"]
+  -&gt; 替换：      ["i", "18",                 "n"]
+  -&gt; 连接：      "i18n"，得到 s2
+</pre>
+
+<p><strong>示例 2：</strong></p>
+
+<pre><strong>输入：</strong>s1 = "l123e", s2 = "44"
+<strong>输出：</strong>true
+<strong>解释：</strong>"leetcode" 可以作为原字符串
+- "leetcode" 
+  -&gt; 分割：       ["l", "e", "et", "cod", "e"]
+  -&gt; 替换：       ["l", "1", "2",  "3",   "e"]
+  -&gt; 连接：       "l123e"，得到 s1
+- "leetcode" 
+  -&gt; 分割：       ["leet", "code"]
+  -&gt; 替换：       ["4",    "4"]
+  -&gt; 连接：       "44"，得到 s2
+</pre>
+
+<p><strong>示例 3：</strong></p>
+
+<pre><strong>输入：</strong>s1 = "a5b", s2 = "c5b"
+<strong>输出：</strong>false
+<strong>解释：</strong>不存在这样的原字符串
+- 编码为 s1 的字符串必须以字母 'a' 开头
+- 编码为 s2 的字符串必须以字母 'c' 开头
+</pre>
+
+<p><strong>示例 4：</strong></p>
+
+<pre><strong>输入：</strong>s1 = "112s", s2 = "g841"
+<strong>输出：</strong>true
+<strong>解释：</strong>"gaaaaaaaaaaaas" 可以作为原字符串
+- "gaaaaaaaaaaaas"
+  -&gt; 分割：       ["g", "aaaaaaaaaaaa", "s"]
+  -&gt; 替换：       ["1", "12",           "s"]
+  -&gt; 连接：       "112s"，得到 s1
+- "gaaaaaaaaaaaas"
+  -&gt; 分割：       ["g", "aaaaaaaa", "aaaa", "s"]
+  -&gt; 替换：       ["g", "8",        "4",    "1"]
+  -&gt; 连接         "g841"，得到 s2
+</pre>
+
+<p><strong>示例 5：</strong></p>
+
+<pre><strong>输入：</strong>s1 = "ab", s2 = "a2"
+<strong>输出：</strong>false
+<strong>解释：</strong>不存在这样的原字符串
+- 编码为 s1 的字符串由两个字母组成
+- 编码为 s2 的字符串由三个字母组成
+</pre>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>1 &lt;= s1.length, s2.length &lt;= 40</code></li>
+	<li><code>s1</code> 和 <code>s2</code> 仅由数字 <code>1-9</code> 和小写英文字母组成</li>
+	<li><code>s1</code> 和 <code>s2</code> 中连续数字数不超过 <code>3</code></li>
+</ul>
+
+
+    
+<h2 id="解题方法：记忆化搜索"><a href="#解题方法：记忆化搜索" class="headerlink" title="解题方法：记忆化搜索"></a>解题方法：记忆化搜索</h2><p>思考过程：</p>
+<p>写一个函数<code>dfs(i, j)</code>表示字符串<code>s1[i:]</code>和<code>s2[j:]</code>是否可以匹配。</p>
+<p>那么如果遇到数字了怎么办呢？</p>
+<ol>
+<li>先考虑<code>s1</code>遇到了一个数字的情况，那这个数字是几就需要消耗掉<code>s2</code>几个字符。递归到<code>dfs(i+1, j)</code>时候怎么表示呢？可以再增加一个参数<code>diff</code>变成<code>dfs(i, j, diff)</code>，表示<code>s2[j:]</code>再消耗<code>diff</code>个字符后能否和<code>s1[i:]</code><strong>匹配</strong>。</li>
+<li>如果<code>s1</code>遇到了多个数字（例如<code>123</code>），则<code>1</code>、<code>12</code>、<code>123</code>都试试，分别进行dfs，任意一个为<code>true</code>则返回<code>true</code>。</li>
+<li>如果<code>s2</code>遇到的是数字，同理。</li>
+</ol>
+<p>现在问题变成了怎么进行字符匹配。</p>
+<ol>
+<li>首先如果<code>s1[i]</code>是数字则继续<code>dfs</code>，<code>s2[j]</code>是数字同理。</li>
+<li>如果<code>diff &gt; 0</code>（说明<code>s2</code>还有<code>diff</code>个字符需要消耗）且<code>s2[j]</code>是字母，则直接消耗掉<code>s2[j]</code>，继续看<code>dfs(i, j+1, diff-1)</code>。</li>
+<li>同理如果<code>diff &lt; 0</code>且<code>s1[i]</code>是字母则<code>dfs(i+1, j, diff+1)</code>。</li>
+<li>如果<code>diff == 0</code>且<code>s1[i]</code>和<code>s2[j]</code>都是字母<strong>且相同</strong>，则<code>s1[i]</code>和<code>s2[j]</code>都消耗掉，继续看<code>dfs(i+1, j+1, diff)</code>。</li>
+<li>如果以上任一<code>dfs</code>返回<code>true</code>则返回<code>true</code>，否则返回<code>false</code>。</li>
+<li>终止条件：<code>i == len(s1)</code>且<code>j == len(s2)</code>且<code>diff == 0</code>则返回<code>true</code>。</li>
+</ol>
+<p>记得记忆化一下防止重复计算。</p>
+<p>在记忆化过程中我们可以只存储返回<code>false</code>的<code>(i, j, diff)</code>，因为一旦返回<code>true</code>就会一直回到<code>dfs</code>最顶层返回<code>true</code>不会再次向下递归计算了。</p>
+<h2 id="时空复杂度"><a href="#时空复杂度" class="headerlink" title="时空复杂度"></a>时空复杂度</h2><ul>
+<li>时间复杂度$O(len(s1)\times len(s2)\times d\times C^d)$，其中$d&#x3D;3$最多连续三个数字，$C&#x3D;10$因为个位数字一共有$10$个。$C^d$来自<code>diff</code>，因为最多三个连续数字把<code>diff</code>变成$[-999, 999]$，接下来一定要开始处理字母，且接下来的那个（或那些）字母被另一个字符串消耗掉之前不会处理下一个数字。</li>
+<li>空间复杂度$O(len(s1)\times len(s2)\times C^d)$</li>
+</ul>
+<h2 id="AC代码"><a href="#AC代码" class="headerlink" title="AC代码"></a>AC代码</h2><h3 id="C"><a href="#C" class="headerlink" title="C++"></a>C++</h3><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * @LastEditTime: 2026-12-22 13:13:13</span><br><span class="hljs-comment"> */</span><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br><span class="hljs-keyword">private</span>:<br>    <span class="hljs-type">int</span> n, m;<br>    string s1, s2;<br>    unordered_set&lt;<span class="hljs-type">int</span>&gt; cache;<br><br>    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">val2key</span><span class="hljs-params">(<span class="hljs-type">int</span> i, <span class="hljs-type">int</span> j, <span class="hljs-type">int</span> diff)</span> </span>&#123;<br>        <span class="hljs-keyword">return</span> i + j * <span class="hljs-number">41</span> + diff * <span class="hljs-number">1681</span>;<br>    &#125;<br>    <br>    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">dfs</span><span class="hljs-params">(<span class="hljs-type">int</span> i, <span class="hljs-type">int</span> j, <span class="hljs-type">int</span> diff)</span> </span>&#123;<br>        <span class="hljs-type">int</span> key = <span class="hljs-built_in">val2key</span>(i, j, diff);<br>        <span class="hljs-keyword">if</span> (cache.<span class="hljs-built_in">count</span>(key)) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;<br>        &#125;<br>        <span class="hljs-comment">// printf(&quot;(%d, %d, %d)\n&quot;, i, j, diff);</span><br>        <span class="hljs-keyword">if</span> (i == n &amp;&amp; j == m &amp;&amp; diff == <span class="hljs-number">0</span>) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>        &#125;<br><br>        <span class="hljs-type">int</span> num = <span class="hljs-number">0</span>, i2 = i;<br>        <span class="hljs-keyword">while</span> (i2 &lt; n &amp;&amp; <span class="hljs-built_in">isdigit</span>(s1[i2])) &#123;<br>            num = num * <span class="hljs-number">10</span> + s1[i2] - <span class="hljs-string">&#x27;0&#x27;</span>;<br>            i2++;<br>            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">dfs</span>(i2, j, diff + num)) &#123;<br>                <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>            &#125;<br>        &#125;<br>        num = <span class="hljs-number">0</span>, i2 = j;<br>        <span class="hljs-keyword">while</span> (i2 &lt; m &amp;&amp; <span class="hljs-built_in">isdigit</span>(s2[i2])) &#123;<br>            num = num * <span class="hljs-number">10</span> + s2[i2] - <span class="hljs-string">&#x27;0&#x27;</span>;<br>            i2++;<br>            <span class="hljs-keyword">if</span> (<span class="hljs-built_in">dfs</span>(i, i2, diff - num)) &#123;<br>                <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>            &#125;<br>        &#125;<br><br>        <span class="hljs-keyword">if</span> (diff &gt; <span class="hljs-number">0</span> &amp;&amp; j &lt; m &amp;&amp; !<span class="hljs-built_in">isdigit</span>(s2[j]) &amp;&amp; <span class="hljs-built_in">dfs</span>(i, j + <span class="hljs-number">1</span>, diff - <span class="hljs-number">1</span>)) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>        &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (diff &lt; <span class="hljs-number">0</span> &amp;&amp; i &lt; n &amp;&amp; !<span class="hljs-built_in">isdigit</span>(s1[i]) &amp;&amp; <span class="hljs-built_in">dfs</span>(i + <span class="hljs-number">1</span>, j, diff + <span class="hljs-number">1</span>)) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>        &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (diff == <span class="hljs-number">0</span> &amp;&amp; i &lt; n &amp;&amp; j &lt; m &amp;&amp; !<span class="hljs-built_in">isdigit</span>(s1[i]) &amp;&amp; !<span class="hljs-built_in">isdigit</span>(s2[j]) &amp;&amp; s1[i] == s2[j] &amp;&amp; <span class="hljs-built_in">dfs</span>(i + <span class="hljs-number">1</span>, j + <span class="hljs-number">1</span>, diff)) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;<br>        &#125;<br><br>        cache.<span class="hljs-built_in">insert</span>(key);<br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;<br>    &#125;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function"><span class="hljs-type">bool</span> <span class="hljs-title">possiblyEquals</span><span class="hljs-params">(string s1, string s2)</span> </span>&#123;<br>        n = s1.<span class="hljs-built_in">size</span>(), m = s2.<span class="hljs-built_in">size</span>();<br>        <span class="hljs-keyword">this</span>-&gt;s1 = <span class="hljs-built_in">move</span>(s1);<br>        <span class="hljs-keyword">this</span>-&gt;s2 = <span class="hljs-built_in">move</span>(s2);<br>        <span class="hljs-keyword">return</span> <span class="hljs-built_in">dfs</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>);<br>    &#125;<br>&#125;;<br><br><span class="hljs-meta">#<span class="hljs-keyword">ifdef</span> _DEBUG</span><br><span class="hljs-comment">/*</span><br><span class="hljs-comment">internationalization</span><br><span class="hljs-comment">i18n</span><br><span class="hljs-comment"></span><br><span class="hljs-comment">true</span><br><span class="hljs-comment">*/</span><br><span class="hljs-comment">/*</span><br><span class="hljs-comment">x94</span><br><span class="hljs-comment">x14</span><br><span class="hljs-comment"></span><br><span class="hljs-comment"></span><br><span class="hljs-comment">*/</span><br><span class="hljs-comment">/*</span><br><span class="hljs-comment">98u8v8v8v89u888u998v88u98v88u9v99u989v8u</span><br><span class="hljs-comment">9v898u98v888v89v998u98v9v888u9v899v998u9</span><br><span class="hljs-comment"></span><br><span class="hljs-comment">false</span><br><span class="hljs-comment">*/</span><br><span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">main</span><span class="hljs-params">()</span> </span>&#123;<br>    string a, b;<br>    <span class="hljs-keyword">while</span> (cin &gt;&gt; a &gt;&gt; b) &#123;<br>        Solution sol;<br>        cout &lt;&lt; sol.<span class="hljs-built_in">possiblyEquals</span>(a, b) &lt;&lt; endl;<br>    &#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;<br>&#125;<br><span class="hljs-meta">#<span class="hljs-keyword">endif</span></span><br></code></pre></td></tr></table></figure>
+
+<h3 id="Go"><a href="#Go" class="headerlink" title="Go"></a>Go</h3><figure class="highlight go"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br></pre></td><td class="code"><pre><code class="hljs go"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * @LastEditTime: 2026-12-22 14:15:07</span><br><span class="hljs-comment"> */</span><br><span class="hljs-keyword">package</span> main<br><br><span class="hljs-keyword">var</span> n2060, m2060 <span class="hljs-type">int</span><br><span class="hljs-keyword">var</span> s12060, s22060 <span class="hljs-type">string</span><br><span class="hljs-keyword">var</span> cache2060 <span class="hljs-keyword">map</span>[<span class="hljs-type">int</span>]<span class="hljs-keyword">struct</span>&#123;&#125;<br><br><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">val2key2060</span><span class="hljs-params">(i, j, diff <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">int</span> &#123;<br>    <span class="hljs-keyword">return</span> i + j * <span class="hljs-number">41</span> + diff * <span class="hljs-number">1681</span><br>&#125;<br><br><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">isdigit2060</span><span class="hljs-params">(a <span class="hljs-type">byte</span>)</span></span> <span class="hljs-type">bool</span> &#123;<br>    <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;0&#x27;</span> &lt;= a &amp;&amp; a &lt;= <span class="hljs-string">&#x27;9&#x27;</span><br>&#125;<br><br><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">dfs2060</span><span class="hljs-params">(i, j, diff <span class="hljs-type">int</span>)</span></span> <span class="hljs-type">bool</span> &#123;<br>    <span class="hljs-keyword">if</span> i == n2060 &amp;&amp; j == m2060 &amp;&amp; diff == <span class="hljs-number">0</span> &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span><br>    &#125;<br>    key := val2key2060(i, j, diff)<br>    <span class="hljs-keyword">if</span> _, ok := cache2060[key]; ok &#123;<br>        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span><br>    &#125;<br><br>    i2, num := i, <span class="hljs-number">0</span><br>    <span class="hljs-keyword">for</span> i2 &lt; n2060 &amp;&amp; isdigit2060(s12060[i2]) &#123;<br>        num = num * <span class="hljs-number">10</span> + <span class="hljs-type">int</span>(s12060[i2] - <span class="hljs-string">&#x27;0&#x27;</span>)<br>        i2 += <span class="hljs-number">1</span><br>        <span class="hljs-keyword">if</span> dfs2060(i2, j, diff + num) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span><br>        &#125;<br>    &#125;<br>    i2, num = j, <span class="hljs-number">0</span><br>    <span class="hljs-keyword">for</span> i2 &lt; m2060 &amp;&amp; isdigit2060(s22060[i2]) &#123;<br>        num = num * <span class="hljs-number">10</span> + <span class="hljs-type">int</span>(s22060[i2] - <span class="hljs-string">&#x27;0&#x27;</span>)<br>        i2 += <span class="hljs-number">1</span><br>        <span class="hljs-keyword">if</span> dfs2060(i, i2, diff - num) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span><br>        &#125;<br>    &#125;<br><br>    <span class="hljs-keyword">if</span> diff &gt; <span class="hljs-number">0</span> &#123;<br>        <span class="hljs-keyword">if</span> j &lt; m2060 &amp;&amp; !isdigit2060(s22060[j]) &amp;&amp; dfs2060(i, j + <span class="hljs-number">1</span>, diff - <span class="hljs-number">1</span>) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span><br>        &#125;<br>    &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> diff &lt; <span class="hljs-number">0</span> &#123;<br>        <span class="hljs-keyword">if</span> i &lt; n2060 &amp;&amp; !isdigit2060(s12060[i]) &amp;&amp; dfs2060(i + <span class="hljs-number">1</span>, j, diff + <span class="hljs-number">1</span>) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span><br>        &#125;<br>    &#125; <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> diff == <span class="hljs-number">0</span> &#123;<br>        <span class="hljs-keyword">if</span> i &lt; n2060 &amp;&amp; j &lt; m2060 &amp;&amp; !isdigit2060(s12060[i]) &amp;&amp; !isdigit2060(s22060[j]) &amp;&amp; s12060[i] == s22060[j] &amp;&amp; dfs2060(i + <span class="hljs-number">1</span>, j + <span class="hljs-number">1</span>, diff) &#123;<br>            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span><br>        &#125;<br>    &#125;<br><br>    cache2060[key] = <span class="hljs-keyword">struct</span>&#123;&#125;&#123;&#125;<br>    <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span><br>&#125;<br><br><span class="hljs-function"><span class="hljs-keyword">func</span> <span class="hljs-title">possiblyEquals</span><span class="hljs-params">(s1 <span class="hljs-type">string</span>, s2 <span class="hljs-type">string</span>)</span></span> <span class="hljs-type">bool</span> &#123;<br>    n2060, m2060 = <span class="hljs-built_in">len</span>(s1), <span class="hljs-built_in">len</span>(s2)<br>    s12060, s22060 = s1, s2<br>    cache2060 = <span class="hljs-built_in">make</span>(<span class="hljs-keyword">map</span>[<span class="hljs-type">int</span>]<span class="hljs-keyword">struct</span>&#123;&#125;)<br>    <span class="hljs-keyword">return</span> dfs2060(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>)<br>&#125;<br></code></pre></td></tr></table></figure>
+
+<h2 id="End"><a href="#End" class="headerlink" title="End"></a>End</h2><blockquote>
+<p>同步发文于<a target="_blank" rel="noopener" href="https://letmefly.blog.csdn.net/article/details/172921482">CSDN</a>和我的<a href="https://blog.letmefly.xyz/">个人博客</a>，原创不易，转载经作者同意后请附上<a href="https://blog.letmefly.xyz/2026/12/22/LeetCode%202060.%E5%90%8C%E6%BA%90%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%A3%80%E6%B5%8B/">原文链接</a>哦~</p>
+<p>千篇源码题解<a target="_blank" rel="noopener" href="https://github.com/LetMeFly666/LeetCode">已开源</a></p>
+</blockquote>
+
+
+  
+
+</article>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href='https://hexo.io' target='_blank' rel='nofollow noopener'><span>Hexo</span></a>'s <a href='https://github.com/fluid-dev/hexo-theme-fluid' target='_blank' rel='nofollow noopener'><span>Fluid</span></a> <i class='iconfont icon-love'></i> <a href='https://letmefly.xyz' target='_blank' rel='nofollow noopener'><span>ALL atricles by LetMeFly</span></a> 
+    </div>
+  
+  
+  
+  
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], }, chtml: { scale: 0.8 }}
+  </script>
+  <script src="https://web.letmefly.xyz/Links/JS/MathJax/tex-mml-chtml.js"></script>
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
