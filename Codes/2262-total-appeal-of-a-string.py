@@ -11,5 +11,5 @@ class Solution:
         for i, c in enumerate(s):
             f += i - cnt[ord(c) - 97]
             ans += f
-            cnt[ord(c) - 97] = f
+            cnt[ord(c) - 97] = i
         return ans
