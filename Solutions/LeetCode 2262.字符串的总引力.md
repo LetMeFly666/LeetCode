@@ -1,11 +1,11 @@
 ---
-title: 2262.字符串的总引力
+title: 2262.字符串的总引力：增量法（动态规划）
 date: 2026-12-23 18:12:08
-tags: [题解, LeetCode, 困难, 哈希表, 字符串, 动态规划]
+tags: [题解, LeetCode, 困难, 字符串, 动态规划, DP, 增量法]
 categories: [题解, LeetCode]
 ---
 
-# 【LetMeFly】2262.字符串的总引力
+# 【LetMeFly】2262.字符串的总引力：增量法（动态规划）
 
 力扣题目链接：[https://leetcode.cn/problems/total-appeal-of-a-string/](https://leetcode.cn/problems/total-appeal-of-a-string/)
 
@@ -57,12 +57,16 @@ categories: [题解, LeetCode]
 
 
     
-## 解题方法：xx
+## 解题方法：动态规划
 
-11111
+已知`s[0..i]`总引力`f[i]`的情况下，有无办法在$O(1)$时间内求出`s[0..i+1]`总引力`f[i+1]`呢？（相当于在`f[i]`的基础上增加了共`i+1`个以`s[i+1]`结尾的子字符串）
 
-+ 时间复杂度$O(N^2)$
-+ 空间复杂度$O(N\log N)$
+假设`s[i+1]`是字符`c`，上次`c`出现的位置是`j`，那么`s[0..j]`中任一元素开头的字符串中，到`s[i]`结尾和到`s[i+1]`结尾所产生的引力是一样的；而`s[j+1..i]`中任一元素开头的字符串中，到`s[i+1]`结尾的字符串比到`s[i]`结尾的字符串多了一个不同的字符`c`，所以`f[i+1]`比`f[i]`多了`i-j`。
+
+也就是说，我们只需要使用一个数组`cnt`并记录每种字母上次出现的位置`j`就好了。（初始值$-1$）
+
++ 时间复杂度$O(C+len(s))$，其中$C=26$
++ 空间复杂度$O(C)$
 
 ### AC代码
 
@@ -179,6 +183,6 @@ impl Solution {
 
 ## End
 
-> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/--------------------------)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/23/LeetCode%202262.%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E6%80%BB%E5%BC%95%E5%8A%9B/)哦~
+> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/172950015)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/23/LeetCode%202262.%E5%AD%97%E7%AC%A6%E4%B8%B2%E7%9A%84%E6%80%BB%E5%BC%95%E5%8A%9B/)哦~
 >
 > 千篇源码题解[已开源](https://github.com/LetMeFly666/LeetCode)
