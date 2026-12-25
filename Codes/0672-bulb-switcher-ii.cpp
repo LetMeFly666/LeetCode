@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-25 07:42:24
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-25 12:24:18
+ * @LastEditTime: 2026-12-25 12:25:32
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -60,6 +60,11 @@ public:
             res.insert(lights);
         }
         for (auto i : res) {
+            cout << "press: ";
+            for (int j = 0; j < 4; j++) {
+                cout << press_or_not[j];
+            }
+            cout << ", lights: ";
             for (int j = 0; j < 6; j++) {
                 cout << ((i >> j) & 1);
             }
