@@ -2,7 +2,7 @@
 Author: LetMeFly
 Date: 2022-07-03 11:21:14
 LastEditors: LetMeFly.xyz
-LastEditTime: 2026-12-25 12:51:47
+LastEditTime: 2026-12-25 13:06:49
 Command: python newSolution.py 102. 二叉树的层序遍历
 What's more: 当前仅支持数字开头的题目
 What's more: 代码结构写的很混乱 - 想单文件实现所有操作
@@ -514,7 +514,10 @@ if not solutionExists:
     print("请编辑题解: “{0}”，注意不要更改文件前5行".format(solutionName))
 
     print("请去掉可能的由其他插件自动生成的头部注释信息，并保存你所编辑的题解")
-    csdnid = input("请输入CSDN题解文章的id(11022152)：")
+    while True:
+        csdnid = input("请输入CSDN题解文章的id(11022152)：").strip()
+        if csdnid.isdigit():
+            break
     solutionURLcs = "https://letmefly.blog.csdn.net/article/details/{0}".format(csdnid)
 
     with open(solutionName, "r", encoding="utf-8") as f:

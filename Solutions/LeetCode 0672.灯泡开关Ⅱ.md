@@ -1,7 +1,7 @@
 ---
 title: 672.灯泡开关 Ⅱ：懒得想了，模拟吧
 date: 2026-12-25 12:48:54
-tags: [题解, LeetCode, 中等, 位运算, 模拟, 二进制压缩, 哈希表, set, 数学]
+tags: [题解, LeetCode, 中等, 位运算, 模拟, 二进制枚举, 状态压缩, 哈希表, set, 数学]
 categories: [题解, LeetCode]
 ---
 
@@ -15,7 +15,7 @@ categories: [题解, LeetCode]
 
 <ul>
 	<li><strong>开关 1 ：</strong>反转当前所有灯的状态（即开变为关，关变为开）</li>
-	<li><strong>开关 2 ：</strong>反转编号为偶数的灯的状态（即 <code>0, 2, 4, ...</code>）</li>
+	<li><strong>开关 2 ：</strong>反转编号为偶数的灯的状态（即 <code>2, 4, ...</code>）</li>
 	<li><strong>开关 3 ：</strong>反转编号为奇数的灯的状态（即 <code>1, 3, ...</code>）</li>
 	<li><strong>开关 4 ：</strong>反转编号为 <code>j = 3k + 1</code> 的灯的状态，其中 <code>k = 0, 1, 2, ...</code>（即 <code>1, 4, 7, 10, ...</code>）</li>
 </ul>
@@ -101,15 +101,17 @@ categories: [题解, LeetCode]
 
 下面是我的bug fix过程，可以不看：
 
-1. 必须恰好n次press，所以cnt_press必须等于press才能继续
+1. 必须恰好presses次press，所以cnt_press必须等于presses才能继续
 2. 模拟的是6个灯，不是4个
 3. 只有n个灯！不要所有都返回6个灯的结果
-4. 不对，这么模拟不是恰好n次press，其实还可以两次抵消
+4. 不对，这么模拟不是恰好presses次press，其实还可以两次抵消
 
 ## 时空复杂度
 
-+ 时间复杂度$O(N^2)$
-+ 空间复杂度$O(N\log N)$
++ 时间复杂度$O(1)$
++ 空间复杂度$O(1)$
+
+时间复杂度可以理解为$O(1)$，硬要算的话时间复杂度是$O(AB2^A)$，其中$A$是开关数$4$，$B$是考虑的灯泡数$6$
 
 ## AC代码
 
