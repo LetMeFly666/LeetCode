@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-25 07:42:24
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-25 12:25:32
+ * @LastEditTime: 2026-12-25 12:28:12
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -57,18 +57,20 @@ public:
                 lights ^= 1 << 0;
                 lights ^= 1 << 3;
             }
+            // debug begin
+            if (!res.count(lights)) {
+                cout << "press: ";
+                for (int j = 0; j < 4; j++) {
+                    cout << press_or_not[j];
+                }
+                cout << ", lights: ";
+                for (int j = 0; j < 6; j++) {
+                    cout << ((lights >> j) & 1);
+                }
+                cout << endl;
+            }
+            // debug end
             res.insert(lights);
-        }
-        for (auto i : res) {
-            cout << "press: ";
-            for (int j = 0; j < 4; j++) {
-                cout << press_or_not[j];
-            }
-            cout << ", lights: ";
-            for (int j = 0; j < 6; j++) {
-                cout << ((i >> j) & 1);
-            }
-            cout << endl;
         }
         return res.size();
     }
