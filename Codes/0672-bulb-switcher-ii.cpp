@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-25 07:42:24
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-25 12:28:12
+ * @LastEditTime: 2026-12-25 12:31:42
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -41,7 +41,7 @@ public:
             }
             int lights = 0;
             if (press_or_not[0]) {  // 开关1，全开开先（后面就不直接赋值而是直接反转了）
-                lights = (1 << 4) - 1;
+                lights = (1 << 6) - 1;
             }
             if (press_or_not[1]) {  // 开关2，偶数反转，2 4 6，1 3 5
                 lights ^= 1 << 1;
@@ -57,6 +57,11 @@ public:
                 lights ^= 1 << 0;
                 lights ^= 1 << 3;
             }
+            
+            if (n < 6) {
+                lights &= (1 << n) - 1;
+            }
+
             // debug begin
             if (!res.count(lights)) {
                 cout << "press: ";
@@ -64,7 +69,7 @@ public:
                     cout << press_or_not[j];
                 }
                 cout << ", lights: ";
-                for (int j = 0; j < 6; j++) {
+                for (int j = 0; j < min(n, 6); j++) {
                     cout << ((lights >> j) & 1);
                 }
                 cout << endl;
