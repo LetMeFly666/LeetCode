@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-25 07:42:24
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-25 12:19:51
+ * @LastEditTime: 2026-12-25 12:24:18
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -36,7 +36,7 @@ public:
                 press_or_not[i] = (state >> i) & 1;
             }
             int cnt_press = accumulate(press_or_not, press_or_not + 4, 0);
-            if (cnt_press > presses) {
+            if (cnt_press != presses) {
                 continue;
             }
             int lights = 0;
@@ -57,7 +57,13 @@ public:
                 lights ^= 1 << 0;
                 lights ^= 1 << 3;
             }
-            res.emplace(lights);
+            res.insert(lights);
+        }
+        for (auto i : res) {
+            for (int j = 0; j < 6; j++) {
+                cout << ((i >> j) & 1);
+            }
+            cout << endl;
         }
         return res.size();
     }
