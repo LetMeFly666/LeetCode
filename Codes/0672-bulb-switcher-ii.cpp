@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-25 07:42:24
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-25 12:31:42
+ * @LastEditTime: 2026-12-25 12:35:26
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -36,7 +36,7 @@ public:
                 press_or_not[i] = (state >> i) & 1;
             }
             int cnt_press = accumulate(press_or_not, press_or_not + 4, 0);
-            if (cnt_press != presses) {
+            if (cnt_press > presses || cnt_press % 2 != presses % 2) {
                 continue;
             }
             int lights = 0;
@@ -62,19 +62,19 @@ public:
                 lights &= (1 << n) - 1;
             }
 
-            // debug begin
-            if (!res.count(lights)) {
-                cout << "press: ";
-                for (int j = 0; j < 4; j++) {
-                    cout << press_or_not[j];
-                }
-                cout << ", lights: ";
-                for (int j = 0; j < min(n, 6); j++) {
-                    cout << ((lights >> j) & 1);
-                }
-                cout << endl;
-            }
-            // debug end
+            // // debug begin
+            // if (!res.count(lights)) {
+            //     cout << "press: ";
+            //     for (int j = 0; j < 4; j++) {
+            //         cout << press_or_not[j];
+            //     }
+            //     cout << ", lights: ";
+            //     for (int j = 0; j < min(n, 6); j++) {
+            //         cout << ((lights >> j) & 1);
+            //     }
+            //     cout << endl;
+            // }
+            // // debug end
             res.insert(lights);
         }
         return res.size();
