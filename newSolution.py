@@ -2,7 +2,7 @@
 Author: LetMeFly
 Date: 2022-07-03 11:21:14
 LastEditors: LetMeFly.xyz
-LastEditTime: 2026-12-02 21:20:00
+LastEditTime: 2026-12-25 12:50:42
 Command: python newSolution.py 102. 二叉树的层序遍历
 What's more: 当前仅支持数字开头的题目
 What's more: 代码结构写的很混乱 - 想单文件实现所有操作
@@ -394,10 +394,12 @@ def genSolutionPart(num):
 
 11111
 
+## 时空复杂度分析
+
 + 时间复杂度$O(N^2)$
 + 空间复杂度$O(N\\log N)$
 
-### AC代码
+## AC代码
 """
     def removePrefix(data: str, fileType: str) -> str:# (#1399)
         if fileType == 'cpp':
@@ -482,7 +484,7 @@ def genSolutionPart(num):
             data = removeSuffix(data)
             if fileType == 'go':
                 data = tab2space(data)
-            result += f'\n#### {markdowncode[1]}\n\n```{markdowncode[0]}\n{data}\n```\n'
+            result += f'\n### {markdowncode[1]}\n\n```{markdowncode[0]}\n{data}\n```\n'
     return result
 
 
