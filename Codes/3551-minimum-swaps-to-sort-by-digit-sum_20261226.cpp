@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-26 12:59:26
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-26 13:10:47
+ * @LastEditTime: 2026-12-26 13:11:54
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -71,6 +71,6 @@ public:
         for (int i = 0; i < n; i++) {
             u.merge(i, v[i]);
         }
-        return u.getBlock();
+        return u.getBlock() - 1;
     }
 };
