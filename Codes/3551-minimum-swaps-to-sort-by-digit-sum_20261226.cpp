@@ -10,14 +10,14 @@
 
 class Union {
 private:
-    int n, block;
+    int block;
     vector<int> fa, sz;
 
     int getFa(int x) {
         return fa[x] == x ? x : fa[x] = getFa(fa[x]);
     }
 public:
-    Union(int n) : n(n), block(n), sz(n, 1) {
+    Union(int n) : block(n), sz(n, 1) {
         fa.resize(n);
         for (int i = 0; i < n; i++) {
             fa[i] = i;
