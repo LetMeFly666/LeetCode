@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-26 12:59:26
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-26 18:01:50
+ * @LastEditTime: 2026-12-26 18:09:44
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -17,7 +17,7 @@ private:
         return fa[x] == x ? x : fa[x] = getFa(fa[x]);
     }
 public:
-    Union(int n) : n(n), block(n), sz(n) {
+    Union(int n) : n(n), block(n), sz(n, 1) {
         fa.resize(n);
         for (int i = 0; i < n; i++) {
             fa[i] = i;
@@ -60,16 +60,16 @@ public:
     int minSwaps(vector<int>& nums) {
         int n = nums.size();
         vector<int> idx(n);
+        vector<int> vals(n);
         ranges::iota(idx, 0);
+        for (int i = 0; i < n; i++) {
+            vals[i] = getV(nums[i]);
+        }
         ranges::sort(idx, [&](const int i, const int j) {
             int a = nums[i], b = nums[j];
-            int va = getV(a);
-            int vb = getV(b);
+            int va = vals[i], vb = vals[j];
             return va == vb ? a < b : va < vb;
         });
-        // for (int t : idx) {
-        //     cout << t << ' ';
-        // }
 
         Union u(n);
         for (int i = 0; i < n; i++) {
