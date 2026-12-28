@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-28 12:46:25
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-28 18:25:26
+ * @LastEditTime: 2026-12-28 18:34:40
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -11,18 +11,18 @@
 class Lighter {
 private:
     int last = -1;
-    int cnt = 0;
     int lights = 0;
 public:
     void space(int n) {
         if (n <= last) {
             return;
         }
-        last = n 
+        lights++;
+        last = n + 2;
     }
 
     int getLightsNum() {
-        return lights + (cnt + 2) / 3;
+        return lights;
     }
 };
 
@@ -34,7 +34,7 @@ public:
         for (int i = 0; i < n; i++) {
             if (lights[i]) {  // i - lights[i], i + lights[i]
                 diffs[max(0, i - lights[i] + 1)]++;
-                diffs[min(i + lights[i] + 2, n)]--;
+                diffs[min(i + lights[i] + 2, n + 1)]--;
             }
         }
         Lighter lighter;
@@ -47,3 +47,25 @@ public:
         return lighter.getLightsNum();
     }
 };
+
+#ifdef _DEBUG
+/*
+[0,0,0,0]
+
+2
+*/
+/*
+[0,0,0,2,0]
+
+1
+*/
+int main() {
+    string s;
+    while (cin >> s) {
+        vector<int> v = stringToVector(s);
+        Solution sol;
+        cout << sol.minLights(v) << endl;
+    }
+    return 0;
+}
+#endif
