@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-28 12:46:25
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-28 18:22:18
+ * @LastEditTime: 2026-12-28 18:25:26
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -10,16 +10,19 @@
 
 class Lighter {
 private:
-    int last, cnt, lights;
+    int last = -1;
+    int cnt = 0;
+    int lights = 0;
 public:
-    Lighter() : last(-1), cnt(0), lights(0) {}
-    
     void space(int n) {
-
+        if (n <= last) {
+            return;
+        }
+        last = n 
     }
 
     int getLightsNum() {
-        return lights;
+        return lights + (cnt + 2) / 3;
     }
 };
 
