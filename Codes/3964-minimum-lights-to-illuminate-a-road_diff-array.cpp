@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-28 12:46:25
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-28 18:34:40
+ * @LastEditTime: 2026-12-28 18:35:48
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -38,7 +38,7 @@ public:
             }
         }
         Lighter lighter;
-        for (int i = 0, val = lights[0]; i < n; i++) {
+        for (int i = 0, val = diffs[0]; i < n; i++) {
             val += diffs[i + 1];
             if (!val) {
                 lighter.space(i);
@@ -58,6 +58,11 @@ public:
 [0,0,0,2,0]
 
 1
+*/
+/*
+[1,3,3]
+
+0
 */
 int main() {
     string s;
