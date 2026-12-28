@@ -26,7 +26,19 @@ public:
             }
             last = max(last, r);
         }
-        return st.size();
+        
+        int ans = 0;
+        int last = lights.size();
+        while (st.size()) {
+            int t = st.top();
+            st.pop();
+            if (t >= last) {
+                continue;
+            }
+            ans++;
+            last = t - 2;
+        }
+        return ans;
     }
 };
 
