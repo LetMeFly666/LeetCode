@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-28 12:46:25
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-28 12:58:29
+ * @LastEditTime: 2026-12-28 13:05:42
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -11,21 +11,22 @@
 class Solution {
 public:
     int minLights(vector<int>& lights) {
-        int last = -1;
-        int ans = 0;
-        int n = lights.size();
-        for (int i = 0; i < n; i++) {
+        stack<int> st;
+        for (int i = 0, last = -1, n = lights.size(); i < n; i++) {
             if (!lights[i]) {
+                if (last < i) {
+                    st.push(i);
+                }
                 continue;
             }
-            int block = i - lights[i] - last - 1;
-            last = max(last, i + lights[i]);
-            if (block <= 0) {
-                continue;
+            int l = i - lights[i];
+            int r = i + lights[i];
+            while (!st.empty() && st.top() >= l) {
+                st.pop();
             }
-            ans += (block + 2) / 3;
+            last = max(last, r);
         }
-        return ans + max(0, (n - last + 1) / 3);
+        return st.size();
     }
 };
 
