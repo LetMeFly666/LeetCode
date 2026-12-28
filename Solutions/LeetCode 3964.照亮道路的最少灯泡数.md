@@ -196,16 +196,16 @@ class Solution {
 public:
     int minLights(vector<int>& lights) {
         int n = lights.size();
-        vector<int> diffs(n + 2);
+        vector<int> diffs(n + 1);
         for (int i = 0; i < n; i++) {
             if (lights[i]) {  // i - lights[i], i + lights[i]
-                diffs[max(0, i - lights[i] + 1)]++;
-                diffs[min(i + lights[i] + 2, n + 1)]--;
+                diffs[max(0, i - lights[i])]++;
+                diffs[min(i + lights[i] + 1, n)]--;
             }
         }
         Lighter lighter;
-        for (int i = 0, val = diffs[0]; i < n; i++) {
-            val += diffs[i + 1];
+        for (int i = 0, val = 0; i < n; i++) {
+            val += diffs[i];
             if (!val) {
                 lighter.space(i);
             }
