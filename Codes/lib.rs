@@ -6,7 +6,7 @@
  */
 pub struct Solution;
 
-include!("3842-toggle-light-bulbs.rs");  // 这个fileName是会被脚本替换掉的
+include!("3894-traffic-signal-color.rs");  // 这个fileName是会被脚本替换掉的
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct TreeNode {
