@@ -141,7 +141,23 @@ public:
 
 ## 解题方法二：差分数组
 
-计算出每个位置分别被多少个灯泡照亮。
+计算出每个位置分别被多少个灯泡照亮。怎么计算？暴力模拟$O(n^2)$超时。
+
+**这种覆盖很多段的问题很适合差分数组**
+
+使用一个数组$diffs$，令$diffs[i]$表示位置$i$比位置$i-1$多被多少个灯泡照亮。
+
+怎么得到$diffs$数组？
+
+> 遍历每个灯泡，假设一个灯泡覆盖$[l, r]$，则令`diffs[l]++`、`diffs[r+1]--`（注意下标不要越界）
+
+怎么使用$diffs$数组？
+
+> 初始时候被$0$个灯泡照亮，遍历$diffs$数组，累加$diffs[i]$即为位置$i$被多少个灯泡照亮。
+
+知道每个位置被多少个灯泡照亮后，就变成和方法一一样的*已知空白位置求至少需要多少灯泡*的问题了。
+
+方法一中使用的是`last`变量求需要多少灯泡，方法二这里使用点不那么一样的实现方法（也可以使用一样的方法），使用一个`Lighter`类来计算。
 
 ### 时空复杂度
 
@@ -202,6 +218,6 @@ public:
 
 ## End
 
-> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/--------------------------)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/28/LeetCode%203964.%E7%85%A7%E4%BA%AE%E9%81%93%E8%B7%AF%E7%9A%84%E6%9C%80%E5%B0%91%E7%81%AF%E6%B3%A1%E6%95%B0/)哦~
+> 同步发文于[CSDN](https://letmefly.blog.csdn.net/article/details/173202335)和我的[个人博客](https://blog.letmefly.xyz/)，原创不易，转载经作者同意后请附上[原文链接](https://blog.letmefly.xyz/2026/12/28/LeetCode%203964.%E7%85%A7%E4%BA%AE%E9%81%93%E8%B7%AF%E7%9A%84%E6%9C%80%E5%B0%91%E7%81%AF%E6%B3%A1%E6%95%B0/)哦~
 >
 > 千篇源码题解[已开源](https://github.com/LetMeFly666/LeetCode)
