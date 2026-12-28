@@ -2,11 +2,26 @@
  * @Author: LetMeFly
  * @Date: 2026-12-28 12:46:25
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-28 18:18:13
+ * @LastEditTime: 2026-12-28 18:22:18
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
 #endif
+
+class Lighter {
+private:
+    int last, cnt, lights;
+public:
+    Lighter() : last(-1), cnt(0), lights(0) {}
+    
+    void space(int n) {
+
+    }
+
+    int getLightsNum() {
+        return lights;
+    }
+};
 
 class Solution {
 public:
@@ -19,11 +34,13 @@ public:
                 diffs[min(i + lights[i] + 2, n)]--;
             }
         }
-        int ans = 0;
-        for (int i = 0, cnt = lights[0]; i < n; i++) {
-            cnt += diffs[i + 1];
-            ans += !cnt;
+        Lighter lighter;
+        for (int i = 0, val = lights[0]; i < n; i++) {
+            val += diffs[i + 1];
+            if (!val) {
+                lighter.space(i);
+            }
         }
-        return ans;
+        return lighter.getLightsNum();
     }
 };
