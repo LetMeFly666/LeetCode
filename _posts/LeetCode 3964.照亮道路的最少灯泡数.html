@@ -1,0 +1,482 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="https://web.letmefly.xyz/favicon.ico">
+  <link rel="icon" href="https://web.letmefly.xyz/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="&lt;a href=&#34;https://letmefly.xyz&#34;&gt;Tisfy&lt;/a&gt;">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="【LetMeFly】3964.照亮道路的最少灯泡数：差分数组 &#x2F; 栈力扣题目链接：https:&#x2F;&#x2F;leetcode.cn&#x2F;problems&#x2F;minimum-lights-to-illuminate-a-road&#x2F; 给你一个长度为 n 的整数数组 lights，表示一条路上从 0 到 n - 1&nbsp;有 n&nbsp;个位置。  对于每个位置 i：   	如果 lights[i] &#x3D;">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3964.照亮道路的最少灯泡数：差分数组 &#x2F; 栈">
+<meta property="og:url" content="https://blog.letmefly.xyz/_posts/LeetCode%203964.%E7%85%A7%E4%BA%AE%E9%81%93%E8%B7%AF%E7%9A%84%E6%9C%80%E5%B0%91%E7%81%AF%E6%B3%A1%E6%95%B0.html">
+<meta property="og:site_name" content="Tisfy的LeetCode题解等博客">
+<meta property="og:description" content="【LetMeFly】3964.照亮道路的最少灯泡数：差分数组 &#x2F; 栈力扣题目链接：https:&#x2F;&#x2F;leetcode.cn&#x2F;problems&#x2F;minimum-lights-to-illuminate-a-road&#x2F; 给你一个长度为 n 的整数数组 lights，表示一条路上从 0 到 n - 1&nbsp;有 n&nbsp;个位置。  对于每个位置 i：   	如果 lights[i] &#x3D;">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-28T10:36:18.000Z">
+<meta property="article:modified_time" content="2026-12-28T11:15:25.000Z">
+<meta property="article:author" content="&lt;a href&#x3D;&quot;https:&#x2F;&#x2F;letmefly.xyz&quot;&gt;Tisfy&lt;&#x2F;a&gt;">
+<meta property="article:tag" content="LeetCode">
+<meta property="article:tag" content="中等">
+<meta property="article:tag" content="前缀和">
+<meta property="article:tag" content="差分数组">
+<meta property="article:tag" content="数组">
+<meta property="article:tag" content="栈">
+<meta property="article:tag" content="模拟">
+<meta property="article:tag" content="贪心">
+<meta property="article:tag" content="题解">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>3964.照亮道路的最少灯泡数：差分数组 / 栈 - Tisfy的LeetCode题解等博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.letmefly.xyz","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":25,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+  <script src="https://web.letmefly.xyz/Links/Common.js"></script>
+<meta name="generator" content="Hexo 8.1.2"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 60vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>LetLeet Blog</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+        <li class="nav-item" id="letmefly-goto-arknights">
+          <a class="nav-link" target="_self" href="javascript:;" aria-label="GotoTheme Arknights" title="切换为明日方舟主题">
+            <i class="iconfont icon-codepen-fill"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="3964.照亮道路的最少灯泡数：差分数组 / 栈"></span>
+          
+        </div>
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      <div class="container nopadding-x-md">
+        <div id="board"
+          >
+          
+          <div class="container">
+            <div class="row">
+              <div class="col-12 col-md-10 m-auto">
+                
+
+<article class="page-content">
+  <h1 id="【LetMeFly】3964-照亮道路的最少灯泡数：差分数组-栈"><a href="#【LetMeFly】3964-照亮道路的最少灯泡数：差分数组-栈" class="headerlink" title="【LetMeFly】3964.照亮道路的最少灯泡数：差分数组 &#x2F; 栈"></a>【LetMeFly】3964.照亮道路的最少灯泡数：差分数组 &#x2F; 栈</h1><p>力扣题目链接：<a target="_blank" rel="noopener" href="https://leetcode.cn/problems/minimum-lights-to-illuminate-a-road/">https://leetcode.cn/problems/minimum-lights-to-illuminate-a-road/</a></p>
+<p>给你一个长度为 <code>n</code> 的整数数组 <code>lights</code>，表示一条路上从 0 到 <code>n - 1</code>&nbsp;有 <code>n</code>&nbsp;个位置。</p>
+
+<p>对于每个位置 <code>i</code>：</p>
+
+<ul>
+	<li>如果 <code>lights[i] = v</code>，其中 <code>v &gt; 0</code>，则在位置 <code>i</code> 有一个正常工作的灯泡，它&nbsp;<strong>照亮&nbsp;</strong>从 <code>max(0, i - v)</code> 到 <code>min(n - 1, i + v)</code>（包含边界）的每个位置。</li>
+	<li>如果 <code>lights[i] = 0</code>，则在位置 <code>i</code> 没有正常工作的灯泡。</li>
+</ul>
+
+<p>如果一个位置被&nbsp;<strong>至少&nbsp;</strong>一个正常工作的灯泡照亮，则该位置是&nbsp;<strong>可见的&nbsp;</strong>。</p>
+
+<p>你可以在&nbsp;<strong>任意&nbsp;</strong>位置安装&nbsp;<strong>额外的&nbsp;</strong>灯泡。每个安装在位置 <code>j</code> 的额外灯泡将<strong>照亮</strong>从 <code>max(0, j - 1)</code> 到 <code>min(n - 1, j + 1)</code>（包含边界）的位置。</p>
+
+<p>返回使路上&nbsp;<strong>每个&nbsp;</strong>位置都可见所需安装的最少额外灯泡数量。</p>
+
+<p>&nbsp;</p>
+
+<p><strong class="example">示例 1：</strong></p>
+
+<div class="example-block">
+<p><strong>输入：</strong> <span class="example-io">lights = [0,0,0,0]</span></p>
+
+<p><strong>输出：</strong> <span class="example-io">2</span></p>
+
+<p><strong>解释：</strong></p>
+
+<p>一种最优放置方案是：</p>
+
+<ul>
+	<li>在位置 1 安装一个额外的灯泡，照亮位置 <code>[0, 1, 2]</code>。</li>
+	<li>在位置 3 安装一个额外的灯泡，照亮位置 <code>[2, 3]</code>。</li>
+</ul>
+
+<p>因此，所需的最少额外灯泡数量为 2。</p>
+</div>
+
+<p><strong class="example">示例 2：</strong></p>
+
+<div class="example-block">
+<p><strong>输入：</strong> <span class="example-io">lights = [0,0,0,2,0]</span></p>
+
+<p><strong>输出：</strong> <span class="example-io">1</span></p>
+
+<p><strong>解释：</strong></p>
+
+<ul>
+	<li>因为 <code>lights[3] = 2</code>，所以位置 3 正常工作的灯泡照亮了位置 <code>[1, 2, 3, 4]</code>。</li>
+	<li>在位置 1 安装一个额外的灯泡照亮了位置 <code>[0, 1, 2]</code>，使每个位置都可见。</li>
+	<li>因此，所需的最少额外灯泡数量为 1。</li>
+</ul>
+</div>
+
+<p>&nbsp;</p>
+
+<p><strong>提示：</strong></p>
+
+<ul>
+	<li><code>1 &lt;= n == lights.length &lt;= 10<sup>5</sup></code></li>
+	<li><code>0 &lt;= lights[i] &lt;= n</code></li>
+</ul>
+
+
+    
+<h2 id="解题方法一：栈-贪心"><a href="#解题方法一：栈-贪心" class="headerlink" title="解题方法一：栈+贪心"></a>解题方法一：栈+贪心</h2><p>从左到右遍历灯泡数组，使用一个变量<code>last</code>记录最远覆盖到的位置：</p>
+<ol>
+<li><p>如果遇到空白</p>
+<ol>
+<li>如果当前位置此时还没被覆盖（$last\lt i$）则当前位置入栈</li>
+<li>如果当前位置已经被覆盖（$last\ge i$）则继续遍历</li>
+</ol>
+</li>
+<li><p>如果遇到灯泡</p>
+<ol>
+<li>当栈顶元素能被当前灯泡覆盖时（$i-lights[i]\le st.top()$）不断弹出栈顶元素</li>
+<li>更新<code>last</code>为当前灯泡的最远覆盖位置（$last&#x3D;max(last,i+lights[i])$）</li>
+</ol>
+</li>
+</ol>
+<p>遍历结束后，栈中所有元素就是不加装新灯泡时空白的位置，同样使用一个变量<code>last</code>记录最左覆盖到的位置，不断出栈：</p>
+<ol>
+<li>如果栈顶元素已经被覆盖（$st.top()\ge last$）则继续出栈</li>
+<li>如果栈顶元素还没被覆盖（$st.top()\lt last$）则安装一个新灯泡到栈顶元素的左边一个位置（左边肯定没灯泡），更新新安装灯泡能照到的最左边的位置（$last&#x3D;st.top()-2$），答案数量加一</li>
+</ol>
+<h3 id="时空复杂度"><a href="#时空复杂度" class="headerlink" title="时空复杂度"></a>时空复杂度</h3><ul>
+<li>时间复杂度$O(n)$</li>
+<li>空间复杂度$O(n)$</li>
+</ul>
+<h3 id="AC代码"><a href="#AC代码" class="headerlink" title="AC代码"></a>AC代码</h3><h4 id="C"><a href="#C" class="headerlink" title="C++"></a>C++</h4><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * @LastEditTime: 2026-12-28 13:05:42</span><br><span class="hljs-comment"> */</span><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">minLights</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; lights)</span> </span>&#123;<br>        stack&lt;<span class="hljs-type">int</span>&gt; st;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>, last = <span class="hljs-number">-1</span>, n = lights.<span class="hljs-built_in">size</span>(); i &lt; n; i++) &#123;<br>            <span class="hljs-keyword">if</span> (!lights[i]) &#123;<br>                <span class="hljs-keyword">if</span> (last &lt; i) &#123;<br>                    st.<span class="hljs-built_in">push</span>(i);<br>                &#125;<br>                <span class="hljs-keyword">continue</span>;<br>            &#125;<br>            <span class="hljs-type">int</span> l = i - lights[i];<br>            <span class="hljs-type">int</span> r = i + lights[i];<br>            <span class="hljs-keyword">while</span> (!st.<span class="hljs-built_in">empty</span>() &amp;&amp; st.<span class="hljs-built_in">top</span>() &gt;= l) &#123;<br>                st.<span class="hljs-built_in">pop</span>();<br>            &#125;<br>            last = <span class="hljs-built_in">max</span>(last, r);<br>        &#125;<br>        <br>        <span class="hljs-type">int</span> ans = <span class="hljs-number">0</span>;<br>        <span class="hljs-type">int</span> last = lights.<span class="hljs-built_in">size</span>();<br>        <span class="hljs-keyword">while</span> (st.<span class="hljs-built_in">size</span>()) &#123;<br>            <span class="hljs-type">int</span> t = st.<span class="hljs-built_in">top</span>();<br>            st.<span class="hljs-built_in">pop</span>();<br>            <span class="hljs-keyword">if</span> (t &gt;= last) &#123;<br>                <span class="hljs-keyword">continue</span>;<br>            &#125;<br>            ans++;<br>            last = t - <span class="hljs-number">2</span>;<br>        &#125;<br>        <span class="hljs-keyword">return</span> ans;<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+
+<h2 id="解题方法二：差分数组"><a href="#解题方法二：差分数组" class="headerlink" title="解题方法二：差分数组"></a>解题方法二：差分数组</h2><p>计算出每个位置分别被多少个灯泡照亮。怎么计算？暴力模拟$O(n^2)$超时。</p>
+<p><strong>这种覆盖很多段的问题很适合差分数组</strong></p>
+<p>使用一个数组$diffs$，令$diffs[i]$表示位置$i$比位置$i-1$多被多少个灯泡照亮。</p>
+<p>怎么得到$diffs$数组？</p>
+<blockquote>
+<p>遍历每个灯泡，假设一个灯泡覆盖$[l, r]$，则令<code>diffs[l]++</code>、<code>diffs[r+1]--</code>（注意下标不要越界）</p>
+</blockquote>
+<p>怎么使用$diffs$数组？</p>
+<blockquote>
+<p>初始时候被$0$个灯泡照亮，遍历$diffs$数组，累加$diffs[i]$即为位置$i$被多少个灯泡照亮。</p>
+</blockquote>
+<p>知道每个位置被多少个灯泡照亮后，就变成和方法一一样的<em>已知空白位置求至少需要多少灯泡</em>的问题了。</p>
+<p>方法一使用<code>last</code>变量计算所需灯泡数量；方法二采用略有不同的实现方式（也可以使用相同的方法），通过一个<code>Lighter</code>类来计算。</p>
+<h3 id="时空复杂度-1"><a href="#时空复杂度-1" class="headerlink" title="时空复杂度"></a>时空复杂度</h3><ul>
+<li>时间复杂度$O(n)$</li>
+<li>空间复杂度$O(n)$</li>
+</ul>
+<p>方法二相比于方法一，需要固定$n$大小的空间；而方法一需要初始状态所有没被照亮位置数量大小的空间，但需要频繁入栈出栈。</p>
+<h3 id="AC代码-1"><a href="#AC代码-1" class="headerlink" title="AC代码"></a>AC代码</h3><h4 id="C-1"><a href="#C-1" class="headerlink" title="C++"></a>C++</h4><figure class="highlight cpp"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><code class="hljs cpp"><span class="hljs-comment">/*</span><br><span class="hljs-comment"> * @LastEditTime: 2026-12-28 18:35:48</span><br><span class="hljs-comment"> */</span><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Lighter</span> &#123;<br><span class="hljs-keyword">private</span>:<br>    <span class="hljs-type">int</span> last = <span class="hljs-number">-1</span>;<br>    <span class="hljs-type">int</span> lights = <span class="hljs-number">0</span>;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function"><span class="hljs-type">void</span> <span class="hljs-title">space</span><span class="hljs-params">(<span class="hljs-type">int</span> n)</span> </span>&#123;<br>        <span class="hljs-keyword">if</span> (n &lt;= last) &#123;<br>            <span class="hljs-keyword">return</span>;<br>        &#125;<br>        lights++;<br>        last = n + <span class="hljs-number">2</span>;<br>    &#125;<br><br>    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">getLightsNum</span><span class="hljs-params">()</span> </span>&#123;<br>        <span class="hljs-keyword">return</span> lights;<br>    &#125;<br>&#125;;<br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">Solution</span> &#123;<br><span class="hljs-keyword">public</span>:<br>    <span class="hljs-function"><span class="hljs-type">int</span> <span class="hljs-title">minLights</span><span class="hljs-params">(vector&lt;<span class="hljs-type">int</span>&gt;&amp; lights)</span> </span>&#123;<br>        <span class="hljs-type">int</span> n = lights.<span class="hljs-built_in">size</span>();<br>        <span class="hljs-function">vector&lt;<span class="hljs-type">int</span>&gt; <span class="hljs-title">diffs</span><span class="hljs-params">(n + <span class="hljs-number">1</span>)</span></span>;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>            <span class="hljs-keyword">if</span> (lights[i]) &#123;  <span class="hljs-comment">// i - lights[i], i + lights[i]</span><br>                diffs[<span class="hljs-built_in">max</span>(<span class="hljs-number">0</span>, i - lights[i])]++;<br>                diffs[<span class="hljs-built_in">min</span>(i + lights[i] + <span class="hljs-number">1</span>, n)]--;<br>            &#125;<br>        &#125;<br>        Lighter lighter;<br>        <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> i = <span class="hljs-number">0</span>, val = <span class="hljs-number">0</span>; i &lt; n; i++) &#123;<br>            val += diffs[i];<br>            <span class="hljs-keyword">if</span> (!val) &#123;<br>                lighter.<span class="hljs-built_in">space</span>(i);<br>            &#125;<br>        &#125;<br>        <span class="hljs-keyword">return</span> lighter.<span class="hljs-built_in">getLightsNum</span>();<br>    &#125;<br>&#125;;<br></code></pre></td></tr></table></figure>
+
+
+<h2 id="End"><a href="#End" class="headerlink" title="End"></a>End</h2><blockquote>
+<p>同步发文于<a target="_blank" rel="noopener" href="https://letmefly.blog.csdn.net/article/details/173202335">CSDN</a>和我的<a href="https://blog.letmefly.xyz/">个人博客</a>，原创不易，转载经作者同意后请附上<a href="https://blog.letmefly.xyz/2026/12/28/LeetCode%203964.%E7%85%A7%E4%BA%AE%E9%81%93%E8%B7%AF%E7%9A%84%E6%9C%80%E5%B0%91%E7%81%AF%E6%B3%A1%E6%95%B0/">原文链接</a>哦~</p>
+<p>千篇源码题解<a target="_blank" rel="noopener" href="https://github.com/LetMeFly666/LeetCode">已开源</a></p>
+</blockquote>
+
+
+  
+
+</article>
+
+
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href='https://hexo.io' target='_blank' rel='nofollow noopener'><span>Hexo</span></a>'s <a href='https://github.com/fluid-dev/hexo-theme-fluid' target='_blank' rel='nofollow noopener'><span>Fluid</span></a> <i class='iconfont icon-love'></i> <a href='https://letmefly.xyz' target='_blank' rel='nofollow noopener'><span>ALL atricles by LetMeFly</span></a> 
+    </div>
+  
+  
+  
+  
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], }, chtml: { scale: 0.8 }}
+  </script>
+  <script src="https://web.letmefly.xyz/Links/JS/MathJax/tex-mml-chtml.js"></script>
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
