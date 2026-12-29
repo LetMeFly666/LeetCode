@@ -2,7 +2,7 @@
 Author: LetMeFly
 Date: 2026-12-29 12:45:47
 LastEditors: LetMeFly.xyz
-LastEditTime: 2026-12-29 12:50:42
+LastEditTime: 2026-12-29 12:52:11
 '''
 from typing import List
 
@@ -16,8 +16,8 @@ class Solution:
         for i in range(1 << n):
             if not f[i]:
                 continue
-            for s in score:
-                if not i >> s & 1 and i & pre[s] == pre[s]:
-                    new_id = i | 1 << s
-                    f[new_id] = max(f[new_id], f[i] + (i.bit_count() + 1) * s)
+            for j in range(n):
+                if not i >> j & 1 and i & pre[j] == pre[j]:
+                    new_id = i | 1 << j
+                    f[new_id] = max(f[new_id], f[i] + (i.bit_count() + 1) * score[j])
         return f[-1]
