@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-29 16:55:47
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-29 17:02:25
+ * @LastEditTime: 2026-12-29 17:03:26
  */
 impl Solution {
     pub fn max_profit(n: i32, edges: Vec<Vec<i32>>, score: Vec<i32>) -> i32 {
@@ -11,7 +11,7 @@ impl Solution {
         for edge in edges.into_iter() {
             pre[edge[1] as usize] |= 1 << edge[0];
         }
-        let mut f = vec![-1; n];
+        let mut f = vec![-1; 1<<n];
         f[0] = 0;
         for i in 0..(1<<n) {
             if f[i] == -1 {
