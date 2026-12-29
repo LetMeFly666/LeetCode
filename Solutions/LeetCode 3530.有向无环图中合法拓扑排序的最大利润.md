@@ -1,8 +1,9 @@
 ---
 title: 3530.有向无环图中合法拓扑排序的最大利润
 date: 2026-12-29 18:19:55
-tags: [题解, LeetCode, 困难, 位运算, 图, 拓扑排序, 数组, 动态规划, 位掩码]
+tags: [题解, LeetCode, 困难, 位运算, 图, 拓扑排序, 数组, 动态规划, 状态压缩, DP, ]
 categories: [题解, LeetCode]
+index_img: https://files.letmefly.xyz/d/n/leetcode/3530-1745660268-mJrEKY-screenshot-2025-03-11-at-023558.png
 ---
 
 # 【LetMeFly】3530.有向无环图中合法拓扑排序的最大利润
@@ -30,7 +31,7 @@ categories: [题解, LeetCode]
 
 <p><strong>解释：</strong></p>
 
-<p><img src="https://pic.leetcode.cn/1745660258-BXXGjv-screenshot-2025-03-11-at-021131.png" style="width: 200px; height: 89px;" /></p>
+<p><img src="https://files.letmefly.xyz/d/n/leetcode/3530-1745660258-BXXGjv-screenshot-2025-03-11-at-021131.png" style="width: 200px; height: 89px;" /></p>
 
 <p>节点 1 依赖于节点 0，因此一个合法顺序是 <code>[0, 1]</code>。</p>
 
@@ -74,7 +75,7 @@ categories: [题解, LeetCode]
 
 <p><strong>解释：</strong></p>
 
-<p><img alt="" src="https://pic.leetcode.cn/1745660268-mJrEKY-screenshot-2025-03-11-at-023558.png" style="width: 200px; height: 124px;" /></p>
+<p><img alt="" src="https://files.letmefly.xyz/d/n/leetcode/3530-1745660268-mJrEKY-screenshot-2025-03-11-at-023558.png" style="width: 200px; height: 124px;" /></p>
 
 <p>节点 1 和 2 都依赖于节点 0，因此最优的合法顺序是 <code>[0, 2, 1]</code>。</p>
 
