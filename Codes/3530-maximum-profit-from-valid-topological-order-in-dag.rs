@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-29 16:55:47
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-29 17:03:26
+ * @LastEditTime: 2026-12-29 17:07:31
  */
 impl Solution {
     pub fn max_profit(n: i32, edges: Vec<Vec<i32>>, score: Vec<i32>) -> i32 {
@@ -24,6 +24,6 @@ impl Solution {
                 }
             }
         }
-        f[n - 1]
+        *f.last().unwrap()
     }
 }
