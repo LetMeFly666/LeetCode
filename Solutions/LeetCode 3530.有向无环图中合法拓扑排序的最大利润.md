@@ -1,12 +1,12 @@
 ---
-title: 3530.有向无环图中合法拓扑排序的最大利润
+title: 3530.有向无环图中合法拓扑排序的最大利润：状态压缩DP
 date: 2026-12-29 18:19:55
-tags: [题解, LeetCode, 困难, 位运算, 图, 拓扑排序, 数组, 动态规划, 状态压缩, DP, ]
+tags: [题解, LeetCode, 困难, 位运算, 图, 拓扑排序, 数组, 动态规划, 状态压缩, DP]
 categories: [题解, LeetCode]
 index_img: https://files.letmefly.xyz/d/n/leetcode/3530-1745660268-mJrEKY-screenshot-2025-03-11-at-023558.png
 ---
 
-# 【LetMeFly】3530.有向无环图中合法拓扑排序的最大利润
+# 【LetMeFly】3530.有向无环图中合法拓扑排序的最大利润：状态压缩DP
 
 力扣题目链接：[https://leetcode.cn/problems/maximum-profit-from-valid-topological-order-in-dag/](https://leetcode.cn/problems/maximum-profit-from-valid-topological-order-in-dag/)
 
@@ -134,9 +134,11 @@ index_img: https://files.letmefly.xyz/d/n/leetcode/3530-1745660268-mJrEKY-screen
 
 
     
-## 解题方法：xx
+## 解题方法：状态压缩动态规划
 
-11111
+看到数据范围$n\leq 22$就很难不想到$n\times2^{n}$复杂度的算法。能不能把“每个节点有没有被选择过”用一个二进制数的低$n$位表示呢？那么从$0$枚举到$2^{n}-1$就可以表示所有的节点是否被选过的状态了。
+
+假设已经选择的节点是$a,b,c$，那么其实对于后续的选择来说，$a,b,c$的选择顺序其实是不care的，反正下一个被选择的节点权重就是$4$。所以开始DP呗！
 
 ## 时空复杂度
 
