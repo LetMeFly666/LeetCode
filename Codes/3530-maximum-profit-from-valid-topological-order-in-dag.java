@@ -17,7 +17,7 @@ class Solution {
         f[0] = 0;
 
         for (int i = 0; i < 1 << n; i++) {
-            if (pre[i] == -1) {
+            if (f[i] == -1) {
                 continue;
             }
             for (int j = 0; j < n; j++) {
