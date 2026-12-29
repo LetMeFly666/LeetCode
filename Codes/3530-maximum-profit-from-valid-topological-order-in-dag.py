@@ -16,8 +16,9 @@ class Solution:
         for i in range(1 << n):
             if f[i] == -1:
                 continue
+            pos = i.bit_count() + 1
             for j in range(n):
                 if not i >> j & 1 and i & pre[j] == pre[j]:
                     new_id = i | 1 << j
-                    f[new_id] = max(f[new_id], f[i] + (i.bit_count() + 1) * score[j])
+                    f[new_id] = max(f[new_id], f[i] + pos * score[j])
         return f[-1]
