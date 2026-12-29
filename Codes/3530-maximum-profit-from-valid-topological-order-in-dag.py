@@ -2,7 +2,7 @@
 Author: LetMeFly
 Date: 2026-12-29 12:45:47
 LastEditors: LetMeFly.xyz
-LastEditTime: 2026-12-29 12:52:11
+LastEditTime: 2026-12-29 12:53:13
 '''
 from typing import List
 
@@ -14,7 +14,7 @@ class Solution:
         f = [-1] * (1 << n)
         f[0] = 0
         for i in range(1 << n):
-            if not f[i]:
+            if f[i] == -1:
                 continue
             for j in range(n):
                 if not i >> j & 1 and i & pre[j] == pre[j]:
