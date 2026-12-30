@@ -27,7 +27,7 @@ impl Solution {
         drop(cnt);
         match target {
             None => String::new(),
-            Some(i) => *arr.iter().nth(i).unwrap(),
+            Some(i) => arr.into_iter().nth(i).unwrap(),
         }
     }
 }
