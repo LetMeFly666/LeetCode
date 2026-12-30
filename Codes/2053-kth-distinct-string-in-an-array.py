@@ -13,7 +13,7 @@ class Solution:
         for s in arr:
             cnt[s] += 1
         for s in arr:
-            k -= cnt[s] == 0
+            k -= cnt[s] == 1
             if not k:
                 return s
         return ""
