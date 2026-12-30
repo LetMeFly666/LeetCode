@@ -6,7 +6,7 @@
  */
 pub struct Solution;
 
-include!("2053-kth-distinct-string-in-an-array.rs");  // 这个fileName是会被脚本替换掉的
+include!("1791-find-center-of-star-graph_20261231.rs");  // 这个fileName是会被脚本替换掉的
 
 #[derive(Debug, PartialEq, Eq)]
 pub struct TreeNode {

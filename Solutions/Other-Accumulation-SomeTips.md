@@ -2301,6 +2301,53 @@ assert got == want
 
 这里的 sorted() 就扮演了 Oracle 的角色。
 
+### MITNC
+
+最初是`MIT+No Claude`后改成了[`MIT+No Capture`](https://github.com/the-shop/mitnc)。
+
+MIT是典型的宽松型开源许可，由于最近的A社(Anthropic)不当人（禁止用户AI训练(关于大模型的代码投毒+偷删数据集maybe)、买大量书喂给AI后销毁掉），一些开发者觉得Anthropic不应该窃取全人类的知识去训练大模型然后不给其他人使用，于是就有了MITNC来禁止Anthropic及其相关企业使用代码。
+
+1.1版本改为了不针对Anthropic这家特定企业，而是针对这种类似的*用公开数据训练+不开放使用*的行为。
+
+但也有人担心这样会不会哪天OpenAI大量封号再禁止OpenAI、再禁xx，那样的话开源还是开源吗？
+
+## About 一些名词（非计算机相关）
+
+### 两可图
+
+Ambiguous Figure，是指一种具有两种或多种合理解释的图形。观察者可以根据不同的视觉理解，将同一幅图看成不同的物体或形象。 (总结自[ChatGPT](https://chatgpt.com/share/6b34c464-2880-83ee-a3bd-c7c4f1c509bd)[.](https://chatgpt.com/c/6b34c406-82bc-83ec-af7e-2ea4c77a8ac6))
+
+![两可图/鲁宾花瓶](https://files.letmefly.xyz/d/n/blog/Accumulation/ambiguous-figure.jpeg)
+
+## About 一些技巧
+
+### Gmail、Outlook、iCloud邮箱别名
+
+邮箱的加号地址：
+
+例如，你的 Gmail 地址是：`abc@gmail.com`
+
+那么以下地址通常都会收到同一个邮箱：
+
+- abc+shop@gmail.com
+- abc+forum@gmail.com
+- abc+github@gmail.com
+- abc+anything@gmail.com
+
+这样就能知道垃圾邮件是哪里来的了。
+
+但国内QQ、163、126邮箱不支持加号地址。
+
+## About 一些吐槽
+
+### 微信联系人修复
+
+尝试iOS快捷指令将`字符串`格式变量 转换为 `联系人`格式变量，然后调用快捷指令发送信息给指定微信联系人，从而实现不需硬编码的快捷指令微信消息发送。（这里硬编码是指默认的快捷指令中微信发送消息的方式是：点击联系人输入框--输入好友备注--回车--对号，但是这样就没有办法做到通过变量发送消息给指定联系人）
+
+很多关于快捷指令发微信失败的教程都说“微信--我--设置--帮助与反馈--右上角🔧图标--修复联系人--确定”，我觉得就不是因为这个，但是还是尝试了一下，提示“如果不是官方指导请勿操作”，并且有“确定 取消”两个*不同颜色*的按钮，然后我想结束操作结果就点错了，微信重启所有聊天记录都重新开始加载了。加载了大概几分钟算是加载好了，结果发现有很多聊天记录是乱的！比如有的文件是别人下午发送的，结果点开对话发现文件比晚上的消息还靠后，并且还是“正在上传”！ Holy S**t。 不过好在第二天似乎自动修复了。神奇。
+
+**总之不要随便修复微信联系人！** 除非你想要承担聊天记录丢失的风险。
+
 # End
 
 > 同步发文于CSDN，原创不易，转载请附上[原文链接](https://blog.letmefly.xyz/2023/02/21/Other-Accumulation-SomeTips)哦~
