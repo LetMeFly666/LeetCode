@@ -12,10 +12,10 @@ class Solution {
 public:
     string kthDistinct(vector<string>& arr, int k) {
         unordered_map<string, int> cnt;
-        for (string s : arr) {
+        for (const string& s : arr) {
             cnt[s]++;
         }
-        for (string s : arr) {
+        for (const string& s : arr) {
             k -= cnt[s] == 1;
             if (!k) {
                 return s;
