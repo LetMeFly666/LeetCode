@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-30 09:46:15
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-30 14:27:39
+ * @LastEditTime: 2026-12-30 15:39:34
  */
 use std::collections::HashMap;
 
@@ -12,8 +12,22 @@ impl Solution {
         for s in &arr {
             *cnt.entry(s.as_str()).or_insert(0) += 1;
         }
-        for s in
 
-        "".to_string()
+        let mut target = None;
+        for (i, s) in arr.iter().enumerate() {
+            if cnt[s.as_str()] == 1 {
+                k -= 1;
+                if k == 0 {
+                    target = Some(i);
+                    break;
+                }
+            }
+        }
+
+        drop(cnt);
+        match target {
+            None => String::new(),
+            Some(i) => arr[i],
+        }
     }
 }
