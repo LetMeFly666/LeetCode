@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2026-12-30 09:46:15
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2026-12-30 15:39:34
+ * @LastEditTime: 2026-12-30 15:42:48
  */
 use std::collections::HashMap;
 
@@ -27,7 +27,7 @@ impl Solution {
         drop(cnt);
         match target {
             None => String::new(),
-            Some(i) => arr[i],
+            Some(i) => *arr.iter().nth(i).unwrap(),
         }
     }
 }
