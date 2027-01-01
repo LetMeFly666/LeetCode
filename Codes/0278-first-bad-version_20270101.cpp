@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2027-01-01 10:02:42
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2027-01-01 10:09:26
+ * @LastEditTime: 2027-01-01 10:11:26
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -26,6 +26,6 @@ public:
                 l = m + 1;
             }
         }
-        return r + 1;
+        return l;
     }
 };
