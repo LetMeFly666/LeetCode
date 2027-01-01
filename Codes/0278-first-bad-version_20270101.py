@@ -9,10 +9,11 @@ LastEditTime: 2027-01-01 19:21:50
 
 try:
     isBadVersion
-except:
+except NameError:
     _FIRST_BAD_VERSION = 4
-    def isBadVersion() -> int:
-        return _FIRST_BAD_VERSION
+
+    def isBadVersion(version: int) -> bool:
+        return version >= _FIRST_BAD_VERSION
 
 class Solution:
     def firstBadVersion(self, n: int) -> int:
