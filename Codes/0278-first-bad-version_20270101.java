@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2027-01-01 10:02:42
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2027-01-01 19:16:32
+ * @LastEditTime: 2027-01-01 19:18:20
  */
 /* The isBadVersion API is defined in the parent class VersionControl.
       boolean isBadVersion(int version); */
@@ -18,6 +18,6 @@ public class Solution extends VersionControl {
                 l = m + 1;
             }
         }
-        return l + 1;
+        return l;
     }
 }
