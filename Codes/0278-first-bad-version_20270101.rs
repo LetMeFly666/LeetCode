@@ -12,7 +12,7 @@
 impl Solution {
     #[allow(non_snake_case)]
     fn isBadVersion(&self, version: i32) -> bool {
-        version > 4
+        version >= 4
     }
 }
 
