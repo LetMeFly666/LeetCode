@@ -142,7 +142,7 @@ public class Solution extends VersionControl {
 }
 ```
 
-### Java
+本地debug用：
 
 ```java
 /*
@@ -185,7 +185,7 @@ func firstBadVersion(n int) int {
 }
 ```
 
-### Go
+本地debug用：
 
 ```go
 /*
