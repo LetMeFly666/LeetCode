@@ -2,7 +2,7 @@
  * @Author: LetMeFly
  * @Date: 2027-01-02 08:11:33
  * @LastEditors: LetMeFly.xyz
- * @LastEditTime: 2027-01-02 08:15:29
+ * @LastEditTime: 2027-01-02 08:18:48
  */
 #ifdef _DEBUG
 #include "_[1,2]toVector.h"
@@ -23,6 +23,6 @@ public:
                 m2 = c;
             }
         }
-        return m2 == '.' ? -1 : m2 - '0';
+        return m2 == m1 || m2 == '.' ? -1 : m2 - '0';
     }
 };
